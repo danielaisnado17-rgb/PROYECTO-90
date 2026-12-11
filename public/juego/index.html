@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¡Ya fuiste! El quiz boliviano</title>
-<meta name="claude:search" content="Juego de preguntas por eliminación para jugar en grupo y mostrar en una TV: cada jugador responde por turnos contra el reloj, el presentador marca correcto o incorrecto y al final de cada ronda el grupo elimina a uno. Preguntas de cultura general y de historia, geografía, comida y fútbol de Bolivia, con música chiptune y duelo final. Colores rojo, amarillo y verde, letras grandes estilo programa de concurso.">
+<title>¡Ya fuiste! El quiz picante</title>
+<meta name="claude:search" content="Juego de preguntas por eliminación para jugar en grupo y mostrar en una TV: cada jugador responde por turnos contra el reloj, el presentador marca correcto o incorrecto, la plata sube en cadena, se guarda en el banco o se roba, y al final de cada ronda el grupo elimina a uno. Preguntas de cultura general, cuerpo humano, doble sentido y verdad o trago, con modo de tragos y música chiptune. Colores rojo y amarillo, letras grandes estilo programa de concurso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -21,7 +21,7 @@ input,textarea{font:inherit;font-size:17px;color:#2a0405;background:#fff8e6;bord
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px clamp(12px,3vw,32px);background:var(--bg2);border-bottom:6px solid var(--yel)}
 header .logo{font-family:"Lilita One";font-size:26px;color:var(--yel);margin-inline-end:auto;letter-spacing:.5px}
 header .logo span{color:#fff}
-.flag{display:flex;height:8px}.flag i{flex:1}.flag i:nth-child(1){background:var(--red)}.flag i:nth-child(2){background:var(--yel)}.flag i:nth-child(3){background:var(--grn)}
+.flag{display:flex;height:8px}.flag i{flex:1}.flag i:nth-child(1){background:var(--red)}.flag i:nth-child(2){background:var(--yel)}.flag i:nth-child(3){background:#f39a2b}
 main{max-width:1500px;margin:0 auto;padding:clamp(12px,2.5vw,32px)}
 
 /* setup */
@@ -123,7 +123,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
 <body>
 <div class="flag"><i></i><i></i><i></i></div>
 <header>
-  <div class="logo">¡Ya fuiste! <span>· el quiz boliviano</span></div>
+  <div class="logo">¡Ya fuiste! <span>· el quiz picante</span></div>
   <button class="ghost" id="bMusic">Música: sí</button>
   <button class="ghost hidden" id="bPause">Pausa</button>
   <button class="ghost" id="bFull">Pantalla completa</button>
@@ -136,7 +136,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
   <div class="hero">
     <div>
       <h1>¡Ya fuiste!</h1>
-      <p class="lead">Preguntas de Bolivia y cultura general contra el reloj. Cada respuesta buena sube la plata; guárdala en el banco antes de fallar, o te la roban. Cada ronda, el más flojo se va. El último se lleva todo.</p>
+      <p class="lead">Cultura general, preguntas calientes y verdad o trago, contra el reloj. Cada respuesta buena sube la plata; guárdala en el banco antes de fallar, o te la roban. Cada ronda, el más flojo se va. El último se lleva todo.</p>
       <button class="go" id="bStart">¡Empezar!</button>
     </div>
     <div class="stage" aria-hidden="true">
@@ -144,9 +144,9 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
         <rect width="400" height="300" fill="#5e0b0f"/>
         <g opacity=".25" fill="#ffd21f"><path d="M200 0 L120 300 L160 300Z"/><path d="M200 0 L240 300 L280 300Z"/></g>
         <path d="M0 230 L60 150 L95 190 L150 110 L200 170 L250 90 L300 160 L340 130 L400 200 L400 300 L0 300Z" fill="#3d0508"/>
-        <path d="M250 90 L270 118 L258 112 L250 125 L240 112 L232 116Z" fill="#fff8e6"/>
+        
         <g id="pods"></g>
-        <rect x="0" y="280" width="134" height="20" fill="#e8392c"/><rect x="133" y="280" width="134" height="20" fill="#ffd21f"/><rect x="266" y="280" width="134" height="20" fill="#0f9a4f"/>
+        <rect x="0" y="280" width="134" height="20" fill="#e8392c"/><rect x="133" y="280" width="134" height="20" fill="#ffd21f"/><rect x="266" y="280" width="134" height="20" fill="#f39a2b"/>
       </svg>
     </div>
   </div>
@@ -163,14 +163,14 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
       <label class="small" for="iDur">Primera ronda (minutos) y cuánto baja cada ronda (segundos)</label>
       <div class="prow" style="margin-top:6px"><input id="iDur" type="number" min="1" max="10" step="0.5" value="4"><input id="iDec" type="number" min="0" max="120" step="10" value="30"></div>
       <h2 style="margin-top:16px">Preguntas</h2>
-      <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Bolivia (historia, jerga, comida, fiestas, fútbol), picantes, de trampa y cultura general.</span></span></label>
+      <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Cultura general, cuerpo humano, doble sentido, de trampa y verdad o trago.</span></span></label>
       <label class="opt"><input type="radio" name="mode" value="own"><span><b>Las hacemos nosotros</b><br><span class="small">La pantalla solo muestra a quién le toca y el marcador.</span></span></label>
       <label class="opt"><input type="checkbox" id="iDrink" checked><span><b>Modo previa: el que responde mal, toma</b><br><span class="small">Cada respuesta incorrecta muestra quién tiene que tomar un trago y lleva la cuenta. Tomen con medida.</span></span></label>
       <h2 style="margin-top:16px">Nivel</h2>
-      <label class="opt"><input type="radio" name="lvl" value="hot" checked><span><b>Picante fuerte</b><br><span class="small">80% picosas: doble sentido, jerga de farra y «verdad o trago». El resto, cultura general y Bolivia.</span></span></label>
+      <label class="opt"><input type="radio" name="lvl" value="hot" checked><span><b>Picante fuerte</b><br><span class="small">80% calientes: cuerpo humano, doble sentido, farra y verdad o trago. El resto, cultura general.</span></span></label>
       <label class="opt"><input type="radio" name="lvl" value="mix"><span><b>Normal</b><br><span class="small">Todas las preguntas mezcladas.</span></span></label>
       <label class="small" for="iCustom">Preguntas propias (opcional), una por línea: pregunta | respuesta</label>
-      <textarea id="iCustom" rows="3" placeholder="¿Quién se comió la última salteña? | Dani"></textarea>
+      <textarea id="iCustom" rows="3" placeholder="¿Quién de la mesa ronca más fuerte? | Dani"></textarea>
     </div>
   </div>
 </section>
@@ -201,7 +201,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
       <div class="actions hidden" id="gSteal"><div class="turn" id="gStealT"></div><span id="gStealB" style="display:contents"></span><button class="ghost" id="bNoSteal">Nadie roba</button></div>
       <div class="small keys">Teclado: C correcto · X incorrecto · B al banco · espacio ver respuesta · O otra pregunta · P pausa · M música · F pantalla completa</div>
     </div>
-    <div><div class="money"><div class="bk">Banco <b id="gBank">Bs 0</b></div><div class="chain" id="gChain"></div></div>
+    <div><div class="money"><div class="bk">Banco <b id="gBank">$0</b></div><div class="chain" id="gChain"></div></div>
     <div class="players" id="gPlayers"></div></div>
   </div>
 </section>
@@ -231,277 +231,192 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
 <script>
 {
 const QUESTIONS = [
-// Historia de Bolivia
-["Historia","¿En qué guerra luchó Eduardo Abaroa?","En la Guerra del Pacífico (1879), contra Chile"],
-["Historia","¿Qué puente defendió Eduardo Abaroa en Calama?","El puente del Topáter"],
-["Historia","Completa la frase de Abaroa: «¿Rendirme yo? ¡Que se rinda su…»","«…abuela, carajo!»"],
-["Historia","¿Quién fue Bartolina Sisa?","Lideresa aymara que encabezó la rebelión indígena y el cerco a La Paz en 1781"],
-["Historia","¿Con qué líder indígena estaba casada Bartolina Sisa?","Con Túpac Katari"],
-["Historia","¿Cuál era el nombre real de Túpac Katari?","Julián Apaza"],
-["Historia","El Día Internacional de la Mujer Indígena se celebra en honor a Bartolina Sisa. ¿Qué día es?","El 5 de septiembre"],
-["Historia","¿En qué fecha se independizó Bolivia?","El 6 de agosto de 1825"],
-["Historia","¿En honor a quién se llama Bolivia?","Simón Bolívar"],
-["Historia","¿Quién fue el primer presidente de Bolivia?","Simón Bolívar (le siguió Antonio José de Sucre)"],
-["Historia","¿Qué heroína de la independencia peleó como guerrillera y llegó a teniente coronel?","Juana Azurduy de Padilla"],
-["Historia","¿Quién encabezó la revolución del 16 de julio de 1809 en La Paz?","Pedro Domingo Murillo"],
-["Historia","Completa la frase de Murillo: «La tea que dejo encendida…»","«…nadie la podrá apagar»"],
-["Historia","¿En qué ciudad fue el grito libertario del 25 de mayo de 1809?","En Chuquisaca (hoy Sucre)"],
-["Historia","¿Contra qué país peleó Bolivia la Guerra del Chaco?","Paraguay (1932–1935)"],
-["Historia","¿Contra qué país fue la Guerra del Acre?","Brasil"],
-["Historia","¿Qué perdió Bolivia en la Guerra del Pacífico?","Su costa, el departamento del Litoral: la salida al mar"],
-["Historia","¿Qué día se recuerda el Día del Mar?","El 23 de marzo"],
-["Historia","¿En qué año fue la Revolución Nacional?","1952"],
-["Historia","¿Qué presidente creó la Confederación Perú-Boliviana?","Andrés de Santa Cruz"],
-["Historia","¿En qué pueblo boliviano murió el Che Guevara en 1967?","La Higuera (Santa Cruz)"],
-["Historia","¿Qué cultura construyó la Puerta del Sol?","Tiwanaku"],
-["Historia","¿Desde qué año el país se llama Estado Plurinacional de Bolivia?","Desde 2009"],
-["Historia","¿Qué cerro llenó de plata a Potosí en la Colonia?","El Cerro Rico (Sumaj Orcko)"],
-["Historia","¿Qué quiere decir la frase «vale un Potosí»?","Que vale muchísimo"],
-["Historia","¿Quién fue el primer presidente indígena de Bolivia?","Evo Morales (2006)"],
-// Geografía
-["Geografía","¿Cuál es la capital constitucional de Bolivia?","Sucre"],
-["Geografía","¿Qué ciudad es la sede de gobierno?","La Paz"],
-["Geografía","¿Cuántos departamentos tiene Bolivia?","9"],
-["Geografía","Nombra los 5 países con los que limita Bolivia","Perú, Brasil, Paraguay, Argentina y Chile"],
-["Geografía","¿Cuál es el lago navegable más alto del mundo, que Bolivia comparte con Perú?","El lago Titicaca"],
-["Geografía","¿Cuál es el salar más grande del mundo?","El Salar de Uyuni (Potosí)"],
-["Geografía","¿Cuál es la montaña más alta de Bolivia?","El nevado Sajama (6.542 m)"],
-["Geografía","¿Qué nevado aparece en todas las postales de La Paz?","El Illimani"],
-["Geografía","¿Cuál es la capital del Beni?","Trinidad"],
-["Geografía","¿Cuál es la capital de Pando?","Cobija"],
-["Geografía","¿En qué departamento está la Laguna Colorada, llena de flamencos?","Potosí"],
-["Geografía","¿En qué ciudad está el Cristo de la Concordia?","Cochabamba"],
-["Geografía","¿Qué ciudad está pegada a La Paz, arriba en el altiplano?","El Alto"],
-["Geografía","¿De qué departamento es capital Sucre?","Chuquisaca"],
-["Geografía","¿En qué departamento está el Parque Nacional Madidi?","La Paz"],
-["Geografía","¿En qué ciudad está Cal Orck'o, el muro con huellas de dinosaurios?","Sucre"],
-["Geografía","¿En qué departamento están las Misiones Jesuíticas de Chiquitos?","Santa Cruz"],
-["Geografía","¿En qué departamento está el Fuerte de Samaipata?","Santa Cruz"],
-["Geografía","¿Qué isla del Titicaca es, según la leyenda, la cuna del sol?","La Isla del Sol"],
-["Geografía","¿Qué es el «surazo»?","Un viento frío del sur que hace bajar la temperatura de golpe en el oriente"],
-["Geografía","¿Qué mineral del Salar de Uyuni se usa para baterías de celulares y autos?","El litio"],
-// Cultura
-["Cultura","¿Cuáles son los colores de la bandera, de arriba abajo?","Rojo, amarillo y verde"],
-["Cultura","¿Cuáles son las dos flores nacionales de Bolivia?","La kantuta y el patujú"],
-["Cultura","¿Qué ave aparece en el escudo de Bolivia?","El cóndor de los Andes"],
-["Cultura","¿Cómo se llama la bandera de cuadritos de colores de los pueblos andinos?","La wiphala"],
-["Cultura","¿Cuál es la moneda de Bolivia?","El boliviano"],
-["Cultura","¿Cuántos idiomas oficiales reconoce la Constitución?","37: el castellano y 36 idiomas indígenas"],
-["Cultura","¿Cómo empieza el himno nacional?","«Bolivianos, el hado propicio…»"],
-["Cultura","¿Qué carnaval fue declarado Obra Maestra del Patrimonio de la Humanidad por la UNESCO?","El Carnaval de Oruro (2001)"],
-["Cultura","¿Qué danza usa máscaras de diablos con cuernos y ojos saltones?","La diablada"],
-["Cultura","¿Qué danza nació de una pelea ritual en el norte de Potosí?","El tinku"],
-["Cultura","¿Qué gran fiesta folklórica se baila en La Paz en honor al Señor del Gran Poder?","La Entrada del Gran Poder"],
-["Cultura","¿Cómo se llama el diosito de la abundancia de la feria de Alasitas?","El Ekeko"],
-["Cultura","¿Qué día empieza la feria de Alasitas en La Paz?","El 24 de enero"],
-["Cultura","¿Qué virgen se celebra en agosto en Quillacollo?","La Virgen de Urkupiña"],
-["Cultura","¿Cómo les dicen a los de Tarija?","Chapacos"],
-["Cultura","¿Cómo les dicen a los de Santa Cruz?","Cambas"],
-["Cultura","¿Qué es la «ch'alla»?","Un ritual para agradecer a la Pachamama, rociando alcohol o confites (por ejemplo en carnaval)"],
-["Cultura","¿Qué se celebra cada 21 de junio en Tiwanaku?","El Año Nuevo Andino Amazónico (Willkakuti)"],
-["Cultura","¿Qué son las «cholitas luchadoras»?","Luchadoras de lucha libre que pelean con pollera, famosas en El Alto"],
-["Cultura","¿Qué sombrero usa la chola paceña?","El bombín (tipo borsalino)"],
-["Cultura","¿Qué significa «Pachamama»?","Madre Tierra"],
-["Cultura","¿Qué significa «¡Chuta!»?","Una expresión de sorpresa o de fastidio"],
-["Cultura","¿Quién escribió la novela «Raza de bronce»?","Alcides Arguedas"],
-["Cultura","¿Qué grupo boliviano canta «Llorando se fue»?","Los Kjarkas"],
-["Cultura","¿Qué instrumento de cuerdas pequeño se hacía con caparazón de quirquincho?","El charango"],
-["Cultura","¿Qué baile típico de Tarija tiene su propia versión «chapaca»?","La cueca"],
-// Comida
-["Comida","¿Qué empanada jugosa se come a media mañana y se chorrea si no sabes?","La salteña"],
-["Comida","¿Con qué se acompaña el api?","Con pastel (o buñuelo)"],
-["Comida","¿De qué ciudad es el silpancho?","Cochabamba"],
-["Comida","¿De qué ciudad es el pique macho?","Cochabamba"],
-["Comida","¿Qué plato cruceño lleva arroz, charque o carne y huevo frito?","El majadito"],
-["Comida","¿Qué licor de uva es típico de Tarija?","El singani"],
-["Comida","¿Qué refresco se hace con durazno deshidratado?","El mocochinchi"],
-["Comida","¿Qué es el chuño?","Papa deshidratada por congelamiento"],
-["Comida","¿Qué plato orureño lleva charque, mote, papa y huevo?","El charquekan"],
-["Comida","¿De qué está hecho el cuñapé?","De almidón de yuca y queso"],
-["Comida","¿Cuál es el ingrediente estrella de la sopa que lleva papitas fritas encima?","El maní (sopa de maní)"],
-["Comida","¿Qué bebida fermentada se hace de maíz?","La chicha"],
-["Comida","¿Qué hoja se pijcha o acullica?","La hoja de coca"],
-["Comida","¿De qué es el famoso sándwich de chola paceño?","De carne de cerdo (chancho) al horno"],
-["Comida","¿Qué plato paceño picante lleva carne de cerdo, mote y chuño?","El fricasé"],
-["Comida","¿Qué empanada frita con relleno jugoso es la rival de la salteña?","La tucumana"],
-// Fútbol y actualidad
-["Fútbol","¿A qué Mundial clasificó Bolivia en las eliminatorias de 1993?","Estados Unidos 1994"],
-["Fútbol","¿Quién hizo el primer gol de Bolivia en un Mundial?","Erwin «Platini» Sánchez, contra España en 1994"],
-["Fútbol","¿Cuál era el apodo de Marco Antonio Etcheverry?","«El Diablo»"],
-["Fútbol","¿Qué torneo ganó Bolivia como local en 1963?","La Copa América"],
-["Fútbol","¿A qué club le dicen «La Academia»?","Al Club Bolívar"],
-["Fútbol","¿A qué club le dicen «El Tigre»?","The Strongest"],
-["Fútbol","¿Cómo se llama el estadio de La Paz, a unos 3.600 metros de altura?","Hernando Siles"],
-["Actualidad","¿Cómo se llama la red de teleféricos de La Paz y El Alto?","Mi Teleférico"],
-// Picantes y chistosas
-["Picante","En Bolivia, ¿qué significa «chapar»?","Besar (darse un beso apasionado)"],
-["Picante","Si alguien te pregunta «¿atracas?», ¿qué te está preguntando?","Si te animas / si aceptas"],
-["Picante","¿Qué es el «chaki»?","La resaca del día después de farrear"],
-["Picante","En Bolivia, ¿qué es «chupar»?","Tomar alcohol"],
-["Picante","¿Qué se toma en un «chuflay»?","Singani con ginger ale o soda"],
-["Picante","¿Qué lleva un «yungueñito»?","Singani con jugo de naranja"],
-["Picante","¿Qué cerveza se llama igual que la gente de La Paz?","La Paceña"],
-["Picante","En una fiesta folklórica, ¿quién es el «preste» o «pasante»?","El que organiza… y paga la fiesta"],
-["Picante","En la feria de Alasitas, ¿qué miniatura compras si quieres casarte este año?","Un certificado de matrimonio en miniatura (y que lo bendigan)"],
-["Picante","Si estás soltero o soltera, ¿a qué diosito de Alasitas le pides pareja?","Al Ekeko"],
-["Picante","En Santa Cruz, si un camba dice «mi pelada», ¿de quién habla?","De su novia (o de una chica)"],
-["Picante","¿Qué es un «jailón» o una «jailona»?","Alguien de plata, o que se cree de clase alta"],
-["Picante","¿Qué es la «hora boliviana»?","Llegar tarde a todo, y que sea normal"],
-["Picante","Si un boliviano te dice «ya, ahorita», ¿cuándo lo va a hacer?","Quién sabe… pero no ahorita"],
-["Picante","¿Qué es la «yapa»?","El extra gratis que pides al comprar: «¿y mi yapita, caserita?»"],
-["Picante","¿Qué es un «pasanaku»?","Un ahorro en grupo: todos ponen plata y cada mes le toca a uno"],
-["Picante","¿Qué es ser «k'encha»?","Traer mala suerte, ser salado"],
-["Picante","Si una comida está «k'aima», ¿cómo está?","Sin sabor, desabrida"],
-["Picante","En aymara, ¿qué es una «imilla»?","Una chica o muchacha"],
-["Picante","En aymara, ¿qué es un «llokalla»?","Un chico o muchacho"],
-["Picante","¿Qué es una «wawa»?","Un bebé"],
-["Picante","¿Cuál es el peor pecado al comer una salteña?","Chorrearse el jugo (y pedir cuchara, según quién)"],
-["Picante","En carnaval, ¿qué te tiran en la calle aunque no quieras?","Bombas de agua y espuma"],
-["Picante","¿Qué hacen los bolivianos con cerveza cuando estrenan casa o auto?","Lo ch'allan: le echan cerveza para la buena suerte"],
-["Picante","¿Qué es un «trufi»?","Un auto o minibús que hace ruta fija como transporte público"],
-["Picante","¿Qué es «farrear»?","Irse de fiesta"],
-["Doble sentido","Adivinanza: se mete en la boca, sube y baja, y deja espuma blanca. ¿Qué es?","El cepillo de dientes, cochin@"],
-["Doble sentido","Adivinanza: peludito por fuera, jugoso por dentro. ¿Qué es?","El kiwi (o el durazno)"],
-["Doble sentido","Adivinanza: peludo por fuera, blanco por dentro y con lechita. ¿Qué es?","El coco"],
-["Doble sentido","Adivinanza: entra duro y sale blandito y mojado. ¿Qué es?","El chicle"],
-["Doble sentido","Adivinanza: entra seca, sale mojada, y mientras más rato se queda, más fuerte se pone. ¿Qué es?","La bolsita de té"],
-["Doble sentido","Adivinanza: mientras más le sacas, más grande se hace. ¿Qué es?","El hueco"],
-["Doble sentido","Adivinanza: lo tienes entre las piernas, lo aprietas y ruge. ¿Qué es?","La moto"],
-["Doble sentido","Adivinanza: me lo meto a la boca, lo chupo y cuando se acaba lo boto. ¿Qué es?","El caramelo (o el chupete)"],
-["Doble sentido","Adivinanza: en la cama te espera, te calienta y te abraza toda la noche. ¿Qué es?","La frazada"],
-["Doble sentido","Adivinanza: lo agarras con la mano, lo sacudes y sale lo blanco. ¿Qué es?","El salero"],
-["Doble sentido","Adivinanza: tiene cabeza, es duro y lo metes hasta el fondo. ¿Qué es?","El clavo"],
-["Doble sentido","Adivinanza: se pone tieso cuando hace frío y se ablanda con el calor. ¿Qué es?","La mantequilla"],
-["Doble sentido","Adivinanza: largo, duro y lo meten en el hueco para que la casa quede contenta. ¿Qué es?","La llave"],
-["Doble sentido","Adivinanza: está bien paradote, lleno de bolas, y en diciembre todos lo quieren tocar. ¿Qué es?","El árbol de Navidad"],
-["Picante fuerte","¿Qué significa «tirar los perros»?","Coquetear, intentar conquistar a alguien"],
-["Picante fuerte","¿Qué es un «chape»?","Una sesión de besos"],
-["Picante fuerte","En Bolivia, ¿qué es un «cachudo»?","Alguien a quien le pusieron los cuernos"],
-["Picante fuerte","¿Qué es «poner los cuernos»?","Ser infiel"],
-["Picante fuerte","¿Qué es «ghostear» a alguien?","Desaparecer y dejar de contestarle los mensajes"],
-["Picante fuerte","¿Qué es estar en la «friendzone»?","Que la persona que te gusta solo te vea como amig@"],
-["Picante fuerte","¿Qué es un «sugar daddy»?","Un señor mayor que mantiene a alguien joven a cambio de compañía"],
-["Picante fuerte","¿Cómo se llama la ciencia que estudia el beso?","Filematología"],
-["Picante fuerte","¿Qué hormona se libera con besos y abrazos, la llamada «hormona del amor»?","La oxitocina"],
-["Picante fuerte","¿Qué marisco tiene fama de afrodisíaco?","La ostra"],
-["Picante fuerte","¿De qué país es el Kama Sutra?","De la India"],
-["Picante fuerte","¿En qué ciudad nació Casanova, el seductor más famoso de la historia?","Venecia"],
-["Picante fuerte","¿Cómo se llama la diosa griega del amor y el deseo?","Afrodita"],
-["Picante fuerte","¿Qué dios romano del amor anda flechando gente?","Cupido"],
-["Picante fuerte","En Bolivia, ¿qué día se celebra el Día de la Primavera, del Estudiante y del Amor?","El 21 de septiembre"],
-["Picante fuerte","¿Cómo se dice «beso» en quechua?","Much'a"],
-["Picante fuerte","¿Qué es un «fondo blanco»?","Tomarse todo el vaso de un solo trago"],
-["Picante fuerte","¿Qué es «la previa»?","Tomar en casa antes de salir de fiesta"],
-["Picante fuerte","¿Qué es el «after»?","La fiesta que sigue cuando ya cerró la fiesta"],
-["Picante fuerte","¿De qué planta se hace el tequila?","Del agave azul"],
-["Picante fuerte","¿Cuál es el trago nacional de Bolivia?","El singani"],
-["Picante fuerte","¿Qué es el «amor platónico»?","Un amor idealizado que nunca se concreta"],
-["Picante fuerte","¿Qué es «stalkear» a tu ex?","Espiar sus redes sociales"],
-["Picante fuerte","¿Qué es un «crush»?","La persona que te gusta"],
-["Picante fuerte","¿Qué es un «match»?","Cuando dos personas se dan like en una app de citas"],
-["Picante fuerte","¿Qué es un «amigo con derechos»?","Un amigo con el que también hay besos (y más), sin ser pareja"],
-["Picante fuerte","¿Qué es un «chupe» en una fiesta?","Una borrachera / la ronda de tragos"],
-["Verdad o trago","¿Quién fue tu primer beso?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿A quién de esta mesa le darías un beso?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Cuál es la peor borrachera que te acuerdas?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿A quién le escribiste borrach@ y después te arrepentiste?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Cuál fue tu peor cita?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Alguna vez te pusieron los cuernos?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Alguna vez pusiste los cuernos?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Quién de esta mesa es más coquet@?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Cuál es la mentira más grande que les dijiste a tus papás?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","Lee en voz alta el último mensaje que mandaste.","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Con cuál de tus ex volverías?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Qué es lo más vergonzoso que hiciste en una fiesta?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Cuántos ex tienes?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Quién es tu crush famoso?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Stalkeaste a tu ex esta semana?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Quién de esta mesa crees que tiene más pinta de cachud@?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","¿Qué es lo más loco que hiciste por amor?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","Imita a alguien de la mesa hasta que adivinen quién es.","Si no adivinan en 20 segundos, ¡toma!"],
-["Verdad o trago","¿Cuál es tu peor hábito que nadie sabe?","Si no responde (o miente), ¡toma!"],
-["Verdad o trago","Di algo que te guste de cada persona de la mesa, en 15 segundos.","Si no lo logra, ¡toma!"],
-// De trampa
-["Trampa","¿Cuántos meses tienen 28 días?","Todos"],
-["Trampa","Un avión se cae justo en la frontera entre Bolivia y Perú. ¿Dónde entierran a los sobrevivientes?","En ningún lado: a los sobrevivientes no se los entierra"],
-["Trampa","¿Qué pesa más: un kilo de chuño o un kilo de plumas?","Lo mismo, un kilo"],
-["Trampa","Vas en una carrera y pasas al que va segundo. ¿En qué puesto quedas?","Segundo"],
-["Trampa","¿Cuántos animales de cada especie llevó Moisés en el arca?","Ninguno: fue Noé"],
-["Trampa","El papá de María tiene cinco hijas: Lala, Lele, Lili y Lolo. ¿Cómo se llama la quinta?","María"],
-["Trampa","Un gallo pone un huevo en el techo de una casa. ¿Hacia qué lado cae?","Hacia ningún lado: los gallos no ponen huevos"],
-["Trampa","¿Qué se moja mientras seca?","La toalla"],
-["Trampa","¿Cuántas veces puedes restarle 10 a 100?","Una sola: después ya le restas a 90"],
-["Trampa","¿Qué tiene cuello pero no tiene cabeza?","La botella (o la camisa)"],
-["Trampa","Si un trufi eléctrico va hacia El Alto, ¿hacia dónde va el humo?","No tiene humo: es eléctrico"],
-["Trampa","Rápido: ¿de qué color era el caballo blanco de Bolívar?","Blanco"],
-// Bolivia difícil
-["Difícil","¿Quién fundó la ciudad de La Paz en 1548?","Alonso de Mendoza"],
-["Difícil","¿Cuál es la ciudad más poblada de Bolivia?","Santa Cruz de la Sierra"],
-["Difícil","¿Qué otro país de Sudamérica, además de Bolivia, no tiene mar?","Paraguay"],
-["Difícil","¿Qué moneda tenía Bolivia antes del boliviano de 1987?","El peso boliviano"],
-["Difícil","¿Qué tratado de 1904 fijó la frontera con Chile después de la Guerra del Pacífico?","El Tratado de Paz y Amistad de 1904"],
-["Difícil","¿Qué profesor boliviano de matemáticas en Estados Unidos inspiró la película «Con ganas de triunfar»?","Jaime Escalante"],
-["Difícil","¿Dónde fue asesinado Antonio José de Sucre en 1830?","En Berruecos, Colombia"],
-// Cultura general
-["General","¿Cuál es el planeta más grande del sistema solar?","Júpiter"],
-["General","¿Quién pintó la Mona Lisa?","Leonardo da Vinci"],
-["General","¿Cuál es el océano más grande?","El Pacífico"],
-["General","¿Cuál es el río más caudaloso del mundo?","El Amazonas"],
-["General","¿Cuál es el símbolo químico del oro?","Au"],
-["General","¿Cuántos huesos tiene un adulto?","206"],
-["General","¿Cuál es la capital de Paraguay?","Asunción"],
-["General","¿Cuál es la capital de Perú?","Lima"],
-["General","¿En qué año llegó Colón a América?","1492"],
-["General","¿Cuántos minutos tiene un día?","1.440"],
-["General","¿Quién escribió «Cien años de soledad»?","Gabriel García Márquez"],
-["General","¿Cuál es el animal terrestre más rápido?","El guepardo"],
-["General","¿Cuál es el país más grande del mundo?","Rusia"],
-["Ciencia","¿Cuál es el planeta más cercano al Sol?","Mercurio"],
-["Ciencia","¿A qué planeta le dicen «el planeta rojo»?","Marte"],
-["Ciencia","¿Cuántos planetas tiene el sistema solar?","8"],
-["Ciencia","¿Qué órgano bombea la sangre por todo el cuerpo?","El corazón"],
-["Ciencia","¿Cuál es el hueso más largo del cuerpo humano?","El fémur"],
-["Ciencia","¿Cuál es la fórmula química del agua?","H₂O"],
-["Ciencia","¿A cuántos grados hierve el agua a nivel del mar?","A 100 °C"],
-["Ciencia","¿Quién propuso la teoría de la relatividad?","Albert Einstein"],
-["Ciencia","Según la historia de la manzana, ¿quién formuló la ley de la gravedad?","Isaac Newton"],
-["Ciencia","¿Cuál es el animal más grande del mundo?","La ballena azul"],
-["Ciencia","¿Cuántas patas tiene una araña?","8"],
-["Ciencia","¿Qué vitamina produce el cuerpo cuando le da el sol?","La vitamina D"],
-["Ciencia","¿Qué metal es líquido a temperatura ambiente?","El mercurio"],
-["Mundo","¿Cuál es la capital de Argentina?","Buenos Aires"],
-["Mundo","¿Cuál es la capital de Brasil?","Brasilia"],
-["Mundo","¿Cuál es la capital de Chile?","Santiago"],
-["Mundo","¿Cuál es la capital de Canadá?","Ottawa"],
-["Mundo","¿Cuál es la capital de Australia?","Canberra"],
-["Mundo","¿Cuál es la capital de Japón?","Tokio"],
-["Mundo","¿Cuál es la montaña más alta del mundo?","El Everest"],
-["Mundo","¿Cuál es el desierto más seco del mundo?","El desierto de Atacama"],
-["Mundo","¿Cuál es el país con más habitantes del mundo?","India"],
-["Mundo","¿En qué continente está Egipto?","En África"],
-["Mundo","¿Cuántos países independientes hay en Sudamérica?","12"],
-["Mundo","¿Qué idioma se habla en Brasil?","Portugués"],
-["Mundo","¿Cuál es la moneda de Japón?","El yen"],
-["Mundo","¿Qué idioma tiene más hablantes nativos en el mundo?","El chino mandarín"],
-["Historia universal","¿Qué civilización construyó Machu Picchu?","Los incas"],
-["Historia universal","¿En qué año terminó la Segunda Guerra Mundial?","1945"],
-["Historia universal","¿En qué año llegó el ser humano a la Luna?","1969"],
-["Historia universal","¿Quién fue el primer hombre en pisar la Luna?","Neil Armstrong"],
-["Historia universal","¿Qué muro cayó en 1989?","El Muro de Berlín"],
-["Historia universal","¿En qué país están las pirámides de Giza?","Egipto"],
-["Arte","¿Quién escribió «Don Quijote de la Mancha»?","Miguel de Cervantes"],
-["Arte","¿Quién escribió «Romeo y Julieta»?","William Shakespeare"],
-["Arte","¿Quién pintó «La noche estrellada»?","Vincent van Gogh"],
-["Arte","¿Quién compuso la Novena Sinfonía, la del «Himno a la alegría»?","Ludwig van Beethoven"],
-["Arte","¿Cuántas teclas tiene un piano normal?","88"],
-["Deportes","¿Qué país ganó el Mundial de Qatar 2022?","Argentina"],
-["Deportes","¿Qué país ha ganado más Mundiales de fútbol?","Brasil (5)"],
-["Deportes","¿En qué países se juega el Mundial 2026?","Estados Unidos, México y Canadá"],
-["Deportes","¿Cuántos anillos tiene la bandera olímpica?","5"],
-["Deportes","¿Cada cuántos años se juega el Mundial de fútbol?","Cada 4 años"],
-["General","¿Qué empresa fabrica el iPhone?","Apple"],
-["General","¿Cuántos colores tiene el arcoíris?","7"],
-["General","¿Cuántos días tiene un año bisiesto?","366"]
+["Doble sentido", "Adivinanza: se mete en la boca, sube y baja, y deja espuma blanca. ¿Qué es?", "El cepillo de dientes, cochin@"],
+["Doble sentido", "Adivinanza: peludito por fuera, jugoso por dentro. ¿Qué es?", "El kiwi (o el durazno)"],
+["Doble sentido", "Adivinanza: peludo por fuera, blanco por dentro y con lechita. ¿Qué es?", "El coco"],
+["Doble sentido", "Adivinanza: entra duro y sale blandito y mojado. ¿Qué es?", "El chicle"],
+["Doble sentido", "Adivinanza: entra seca, sale mojada, y mientras más rato se queda, más fuerte se pone. ¿Qué es?", "La bolsita de té"],
+["Doble sentido", "Adivinanza: mientras más le sacas, más grande se hace. ¿Qué es?", "El hueco"],
+["Doble sentido", "Adivinanza: lo tienes entre las piernas, lo aprietas y ruge. ¿Qué es?", "La moto"],
+["Doble sentido", "Adivinanza: me lo meto a la boca, lo chupo y cuando se acaba lo boto. ¿Qué es?", "El caramelo (o el chupete)"],
+["Doble sentido", "Adivinanza: en la cama te espera, te calienta y te abraza toda la noche. ¿Qué es?", "La frazada"],
+["Doble sentido", "Adivinanza: lo agarras con la mano, lo sacudes y sale lo blanco. ¿Qué es?", "El salero"],
+["Doble sentido", "Adivinanza: tiene cabeza, es duro y lo metes hasta el fondo. ¿Qué es?", "El clavo"],
+["Doble sentido", "Adivinanza: se pone tieso cuando hace frío y se ablanda con el calor. ¿Qué es?", "La mantequilla"],
+["Doble sentido", "Adivinanza: largo, duro y lo meten en el hueco para que la casa quede contenta. ¿Qué es?", "La llave"],
+["Doble sentido", "Adivinanza: está bien paradote, lleno de bolas, y en diciembre todos lo quieren tocar. ¿Qué es?", "El árbol de Navidad"],
+["Picante fuerte", "¿Qué significa «tirar los perros»?", "Coquetear, intentar conquistar a alguien"],
+["Picante fuerte", "¿Qué es un «chape»?", "Una sesión de besos"],
+["Picante fuerte", "¿Qué es «poner los cuernos»?", "Ser infiel"],
+["Picante fuerte", "¿Qué es «ghostear» a alguien?", "Desaparecer y dejar de contestarle los mensajes"],
+["Picante fuerte", "¿Qué es estar en la «friendzone»?", "Que la persona que te gusta solo te vea como amig@"],
+["Picante fuerte", "¿Qué es un «sugar daddy»?", "Un señor mayor que mantiene a alguien joven a cambio de compañía"],
+["Picante fuerte", "¿Cómo se llama la ciencia que estudia el beso?", "Filematología"],
+["Picante fuerte", "¿Qué hormona se libera con besos y abrazos, la llamada «hormona del amor»?", "La oxitocina"],
+["Picante fuerte", "¿Qué marisco tiene fama de afrodisíaco?", "La ostra"],
+["Picante fuerte", "¿De qué país es el Kama Sutra?", "De la India"],
+["Picante fuerte", "¿En qué ciudad nació Casanova, el seductor más famoso de la historia?", "Venecia"],
+["Picante fuerte", "¿Cómo se llama la diosa griega del amor y el deseo?", "Afrodita"],
+["Picante fuerte", "¿Qué dios romano del amor anda flechando gente?", "Cupido"],
+["Picante fuerte", "¿Qué es un «fondo blanco»?", "Tomarse todo el vaso de un solo trago"],
+["Picante fuerte", "¿Qué es «la previa»?", "Tomar en casa antes de salir de fiesta"],
+["Picante fuerte", "¿Qué es el «after»?", "La fiesta que sigue cuando ya cerró la fiesta"],
+["Picante fuerte", "¿De qué planta se hace el tequila?", "Del agave azul"],
+["Picante fuerte", "¿Qué es el «amor platónico»?", "Un amor idealizado que nunca se concreta"],
+["Picante fuerte", "¿Qué es «stalkear» a tu ex?", "Espiar sus redes sociales"],
+["Picante fuerte", "¿Qué es un «crush»?", "La persona que te gusta"],
+["Picante fuerte", "¿Qué es un «match»?", "Cuando dos personas se dan like en una app de citas"],
+["Picante fuerte", "¿Qué es un «amigo con derechos»?", "Un amigo con el que también hay besos (y más), sin ser pareja"],
+["Picante fuerte", "¿Qué es un «chupe» en una fiesta?", "Una borrachera / la ronda de tragos"],
+["Verdad o trago", "¿Quién fue tu primer beso?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿A quién de esta mesa le darías un beso?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Cuál es la peor borrachera que te acuerdas?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿A quién le escribiste borrach@ y después te arrepentiste?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Cuál fue tu peor cita?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Alguna vez te pusieron los cuernos?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Alguna vez pusiste los cuernos?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Quién de esta mesa es más coquet@?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Cuál es la mentira más grande que les dijiste a tus papás?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "Lee en voz alta el último mensaje que mandaste.", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Con cuál de tus ex volverías?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Qué es lo más vergonzoso que hiciste en una fiesta?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Cuántos ex tienes?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Quién es tu crush famoso?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Stalkeaste a tu ex esta semana?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Quién de esta mesa crees que tiene más pinta de cachud@?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Qué es lo más loco que hiciste por amor?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "Imita a alguien de la mesa hasta que adivinen quién es.", "Si no adivinan en 20 segundos, ¡toma!"],
+["Verdad o trago", "¿Cuál es tu peor hábito que nadie sabe?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "Di algo que te guste de cada persona de la mesa, en 15 segundos.", "Si no lo logra, ¡toma!"],
+["Trampa", "¿Cuántos meses tienen 28 días?", "Todos"],
+["Trampa", "Un avión se cae justo en la frontera entre Estados Unidos y Canadá. ¿Dónde entierran a los sobrevivientes?", "En ningún lado: a los sobrevivientes no se los entierra"],
+["Trampa", "¿Qué pesa más: un kilo de fierro o un kilo de plumas?", "Lo mismo, un kilo"],
+["Trampa", "Vas en una carrera y pasas al que va segundo. ¿En qué puesto quedas?", "Segundo"],
+["Trampa", "¿Cuántos animales de cada especie llevó Moisés en el arca?", "Ninguno: fue Noé"],
+["Trampa", "El papá de María tiene cinco hijas: Lala, Lele, Lili y Lolo. ¿Cómo se llama la quinta?", "María"],
+["Trampa", "Un gallo pone un huevo en el techo de una casa. ¿Hacia qué lado cae?", "Hacia ningún lado: los gallos no ponen huevos"],
+["Trampa", "¿Qué se moja mientras seca?", "La toalla"],
+["Trampa", "¿Cuántas veces puedes restarle 10 a 100?", "Una sola: después ya le restas a 90"],
+["Trampa", "¿Qué tiene cuello pero no tiene cabeza?", "La botella (o la camisa)"],
+["Trampa", "Un auto eléctrico va hacia el norte a 100 km/h. ¿Hacia dónde va el humo?", "No tiene humo: es eléctrico"],
+["Trampa", "Rápido: ¿de qué color era el caballo blanco de Napoleón?", "Blanco"],
+["General", "¿Cuál es el planeta más grande del sistema solar?", "Júpiter"],
+["General", "¿Quién pintó la Mona Lisa?", "Leonardo da Vinci"],
+["General", "¿Cuál es el océano más grande?", "El Pacífico"],
+["General", "¿Cuál es el río más caudaloso del mundo?", "El Amazonas"],
+["General", "¿Cuál es el símbolo químico del oro?", "Au"],
+["General", "¿Cuántos huesos tiene un adulto?", "206"],
+["General", "¿En qué año llegó Colón a América?", "1492"],
+["General", "¿Cuántos minutos tiene un día?", "1.440"],
+["General", "¿Quién escribió «Cien años de soledad»?", "Gabriel García Márquez"],
+["General", "¿Cuál es el animal terrestre más rápido?", "El guepardo"],
+["General", "¿Cuál es el país más grande del mundo?", "Rusia"],
+["Ciencia", "¿Cuál es el planeta más cercano al Sol?", "Mercurio"],
+["Ciencia", "¿A qué planeta le dicen «el planeta rojo»?", "Marte"],
+["Ciencia", "¿Cuántos planetas tiene el sistema solar?", "8"],
+["Ciencia", "¿Qué órgano bombea la sangre por todo el cuerpo?", "El corazón"],
+["Ciencia", "¿Cuál es el hueso más largo del cuerpo humano?", "El fémur"],
+["Ciencia", "¿Cuál es la fórmula química del agua?", "H₂O"],
+["Ciencia", "¿A cuántos grados hierve el agua a nivel del mar?", "A 100 °C"],
+["Ciencia", "¿Quién propuso la teoría de la relatividad?", "Albert Einstein"],
+["Ciencia", "Según la historia de la manzana, ¿quién formuló la ley de la gravedad?", "Isaac Newton"],
+["Ciencia", "¿Cuál es el animal más grande del mundo?", "La ballena azul"],
+["Ciencia", "¿Cuántas patas tiene una araña?", "8"],
+["Ciencia", "¿Qué vitamina produce el cuerpo cuando le da el sol?", "La vitamina D"],
+["Ciencia", "¿Qué metal es líquido a temperatura ambiente?", "El mercurio"],
+["Mundo", "¿Cuál es la capital de Argentina?", "Buenos Aires"],
+["Mundo", "¿Cuál es la capital de Brasil?", "Brasilia"],
+["Mundo", "¿Cuál es la capital de Chile?", "Santiago"],
+["Mundo", "¿Cuál es la capital de Canadá?", "Ottawa"],
+["Mundo", "¿Cuál es la capital de Australia?", "Canberra"],
+["Mundo", "¿Cuál es la capital de Japón?", "Tokio"],
+["Mundo", "¿Cuál es la montaña más alta del mundo?", "El Everest"],
+["Mundo", "¿Cuál es el desierto más seco del mundo?", "El desierto de Atacama"],
+["Mundo", "¿Cuál es el país con más habitantes del mundo?", "India"],
+["Mundo", "¿En qué continente está Egipto?", "En África"],
+["Mundo", "¿Cuántos países independientes hay en Sudamérica?", "12"],
+["Mundo", "¿Qué idioma se habla en Brasil?", "Portugués"],
+["Mundo", "¿Cuál es la moneda de Japón?", "El yen"],
+["Mundo", "¿Qué idioma tiene más hablantes nativos en el mundo?", "El chino mandarín"],
+["Historia universal", "¿Qué civilización construyó Machu Picchu?", "Los incas"],
+["Historia universal", "¿En qué año terminó la Segunda Guerra Mundial?", "1945"],
+["Historia universal", "¿En qué año llegó el ser humano a la Luna?", "1969"],
+["Historia universal", "¿Quién fue el primer hombre en pisar la Luna?", "Neil Armstrong"],
+["Historia universal", "¿Qué muro cayó en 1989?", "El Muro de Berlín"],
+["Historia universal", "¿En qué país están las pirámides de Giza?", "Egipto"],
+["Arte", "¿Quién escribió «Don Quijote de la Mancha»?", "Miguel de Cervantes"],
+["Arte", "¿Quién escribió «Romeo y Julieta»?", "William Shakespeare"],
+["Arte", "¿Quién pintó «La noche estrellada»?", "Vincent van Gogh"],
+["Arte", "¿Quién compuso la Novena Sinfonía, la del «Himno a la alegría»?", "Ludwig van Beethoven"],
+["Arte", "¿Cuántas teclas tiene un piano normal?", "88"],
+["Deportes", "¿Qué país ganó el Mundial de Qatar 2022?", "Argentina"],
+["Deportes", "¿Qué país ha ganado más Mundiales de fútbol?", "Brasil (5)"],
+["Deportes", "¿En qué países se juega el Mundial 2026?", "Estados Unidos, México y Canadá"],
+["Deportes", "¿Cuántos anillos tiene la bandera olímpica?", "5"],
+["Deportes", "¿Cada cuántos años se juega el Mundial de fútbol?", "Cada 4 años"],
+["General", "¿Qué empresa fabrica el iPhone?", "Apple"],
+["General", "¿Cuántos colores tiene el arcoíris?", "7"],
+["General", "¿Cuántos días tiene un año bisiesto?", "366"],
+["Cuerpo", "¿Cuál es el músculo más grande del cuerpo humano?", "El glúteo mayor: la nalga 🍑"],
+["Cuerpo", "¿Cuál es el órgano más grande del cuerpo?", "La piel"],
+["Cuerpo", "¿Qué músculo es el más fuerte en relación a su tamaño?", "El masetero, el de la mandíbula (el de morder)"],
+["Cuerpo", "Más o menos, ¿cuántas veces al día se tira un pedo una persona?", "Entre 10 y 20 veces"],
+["Cuerpo", "¿Cómo se llama el miedo a estar desnudo?", "Gimnofobia"],
+["Cuerpo", "¿Cómo se llama el miedo a besar?", "Filemafobia"],
+["Cuerpo", "¿Cómo se llama el huesito del final de la columna, arriba de las nalgas?", "El coxis"],
+["Cuerpo", "¿Cómo se llama científicamente el sobaco?", "La axila"],
+["Cuerpo", "¿Cómo se llama el músculo del «six pack»?", "El recto abdominal"],
+["Cuerpo", "¿Qué es la «nuez de Adán»?", "El cartílago de la garganta que sobresale en el cuello"],
+["Cuerpo", "El «hueso de la risa» del codo, ¿qué es en realidad?", "No es un hueso: es el nervio cubital"],
+["Cuerpo", "¿Cuál es el hueso más pequeño del cuerpo?", "El estribo, dentro del oído"],
+["Cuerpo", "¿Cuántos litros de sangre tiene un adulto?", "Unos 5 litros"],
+["Cuerpo", "¿Cuántos dientes tiene un adulto, con las muelas del juicio?", "32"],
+["Cuerpo", "¿Qué parte del cuerpo no tiene sangre (no tiene vasos sanguíneos)?", "La córnea del ojo"],
+["Cuerpo", "¿Cómo se llama el surquito entre la nariz y el labio de arriba?", "El filtrum"],
+["Cuerpo", "¿Cómo se llama la parte de atrás de la rodilla?", "La corva (fosa poplítea)"],
+["Cuerpo", "¿Cómo se llama tener una sola ceja, la uniceja?", "Sinofridia"],
+["Cuerpo", "¿Qué es un «chupón» o «chupetón»?", "El moretón que queda en la piel después de un beso que chupa"],
+["Cuerpo", "En un «beso francés», ¿qué parte del cuerpo trabaja más?", "La lengua 👅"],
+["Cuerpo", "¿Qué parte del cuerpo se pone roja cuando te da vergüenza o te gusta alguien?", "Las mejillas (te ruborizas)"],
+["Cuerpo", "¿Qué químico del cerebro te pone feliz y enamorad@, el de la «recompensa»?", "La dopamina"],
+["Cuerpo", "¿Por qué se pone la «piel de gallina»?", "Porque se contraen los músculos de los vellos, por frío o por emoción… o por un susurro al oído"],
+["Cuerpo", "¿Qué porcentaje del cuerpo es agua, más o menos?", "Alrededor del 60%"],
+["Cuerpo", "¿Cuántos huesos tiene una mano, contando la muñeca?", "27"],
+["Cuerpo", "¿Cuáles son las partes más sensibles al tacto: los codos, los labios o las rodillas?", "Los labios (y las yemas de los dedos)"],
+["Cuerpo", "¿Cuántos músculos tiene la lengua?", "8"],
+["Cuerpo", "¿Qué crece más rápido: las uñas de las manos o las de los pies?", "Las de las manos"],
+["Doble sentido", "¿Qué tiene el hombre en medio de las piernas, que también tiene la mujer, y empieza con R?", "La rodilla, mal pensad@"],
+["Doble sentido", "Lo tienen los hombres en el cuello, es duro, sube y baja y empieza con N. ¿Qué es?", "La nuez"],
+["Doble sentido", "¿Qué tiene el hombre más largo que la mujer y empieza con B?", "La barba"],
+["Doble sentido", "Adivinanza: se pone duro, se pone de pie y apunta para arriba cuando te asustas. ¿Qué es?", "El pelo (los vellos de la piel de gallina)"],
+["Doble sentido", "Adivinanza: dos hermanitas redonditas, una al lado de la otra, que todos miran pero nadie toca. ¿Qué son?", "Las pupilas de los ojos"],
+["Doble sentido", "Adivinanza: está entre dos piernas, es redondito y todos lo quieren meter. ¿Qué es?", "El balón en el arco"],
+["Doble sentido", "Adivinanza: tiene cinco cabecitas y todas tienen uñas. ¿Qué es?", "La mano (los dedos)"],
+["Doble sentido", "Adivinanza: en la boca la llevas, se mueve, se mete y saborea todo. ¿Qué es?", "La lengua"],
+["Verdad o trago", "¿Qué es lo primero que le miras a alguien que te gusta?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Qué parte de tu cuerpo es la que más te gusta?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Qué parte del cuerpo de la persona de tu izquierda te gusta más?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Tienes algún tatuaje o lunar escondido? ¿Dónde?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Cuál es el lugar más raro donde te dieron un beso?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "Dale un masaje de 10 segundos en los hombros a quien elijas.", "Si no lo hace, ¡toma!"],
+["Verdad o trago", "Dale un beso en la mano a la persona de tu derecha.", "Si no lo hace, ¡toma!"],
+["Verdad o trago", "¿Alguna vez mandaste una foto atrevida?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Tienes cosquillas? Deja que alguien de la mesa lo compruebe.", "Si no se deja, ¡toma!"],
+["Verdad o trago", "Haz tu mejor cara sexy durante 5 segundos.", "Si se ríe antes, ¡toma!"],
+["Verdad o trago", "Baila 10 segundos lo más sensual que puedas.", "Si no baila, ¡toma!"],
+["Mundo", "¿En qué país está la Torre Eiffel?", "Francia"],
+["Mundo", "¿Cuál es el río más largo del mundo?", "El Nilo o el Amazonas (todavía se discute)"],
+["Mundo", "¿En qué ciudad está el Coliseo romano?", "Roma"],
+["Mundo", "¿Cuál es la capital de Italia?", "Roma"],
+["Mundo", "¿Cuál es la capital de España?", "Madrid"],
+["Mundo", "¿Cuál es el país más pequeño del mundo?", "El Vaticano"],
+["Ciencia", "¿Cuál es el planeta con más anillos visibles?", "Saturno"],
+["Ciencia", "¿Cuál es el animal más rápido del mundo, volando?", "El halcón peregrino"],
+["Ciencia", "¿Qué animal tiene tres corazones?", "El pulpo"],
+["Arte", "¿Quién canta «Despacito» con Daddy Yankee?", "Luis Fonsi"],
+["Arte", "¿Qué banda inglesa tenía a John, Paul, George y Ringo?", "Los Beatles"],
+["Historia universal", "¿Quién fue el primer presidente de Estados Unidos?", "George Washington"],
+["Historia universal", "¿Qué barco se hundió en 1912 tras chocar con un iceberg?", "El Titanic"]
 ];
 
 const $ = s => document.querySelector(s);
@@ -629,7 +544,7 @@ function newGame(){
   startRound();
 }
 const active = () => S.players.filter(p=>!p.out);
-const HOT = ['Picante','Picante fuerte','Doble sentido','Verdad o trago'];
+const HOT = ['Cuerpo','Picante fuerte','Doble sentido','Verdad o trago'];
 function nextQ(){
   if (S.hot && Math.random() < .8){
     if (!S.poolH.length) S.poolH = shuffle(QUESTIONS.filter(q=>HOT.includes(q[0])));
@@ -707,10 +622,10 @@ function renderGame(){
     <div class="n"><h3>${esc(p.name)}</h3><span>${p.out?'Eliminado':'Total '+p.total}${S.drink?' · Tragos '+p.tr:''} · <span class="cash">${bs(p.cash)}</span></span></div>
     <div class="ticks">${'<i class="y">✓</i>'.repeat(p.ok)}${'<i class="x">✗</i>'.repeat(p.no)}</div></div>`).join('');
 }
-const YES = ['¡Jallalla!','¡Eso, caserit@!','¡Más rápido que el trufi!','¡Cerebrito!','¡Que te challen!','¡Te pasaste de vivo!','¡Así se responde!','¡Wawa genio!'];
-const NOPE = ['¡Ni el Ekeko te salva!','Eso dolió más que un chaki de lunes','¿Tu bachillerato lo compraste en Alasitas?','¡Qué k’encha!','Andá estudiá, pues','Pucha… ni cerca','¡Más perdid@ que trufi sin ruta!','¿Y la yapa de neuronas?','Hasta la wawa sabía'];
+const YES = ['¡Cerebrito!','¡Qué inteligente, y guap@!','¡Eso, mamacit@!','¡Te pasaste de viv@!','¡Así se responde!','¡Sexy y culto!','¡Esa mente está más buena que tu cuerpo!','¡Fuego! 🔥'];
+const NOPE = ['Bonit@ pero bruto','Tanto gimnasio y nada de cerebro','¿Tu título lo compraste en internet?','Eso dolió más que una patada ahí abajo','Pucha… ni cerca','Más perdid@ que pedo en el viento','Te falta calle… y libros','Hasta tu abuelita sabía','La respuesta te pasó por al lado y no la viste','Con esa cara de saber y nada'];
 let toastT = null;
-const SIP = ['¡tomate un trago!','¡salud, por bruto!','¡a tomar!','¡un traguito pa’ la memoria!','¡ch’alla esa respuesta!'];
+const SIP = ['¡tomate un trago!','¡salud, por brut@!','¡a tomar!','¡un traguito pa’ la memoria!','¡fondo, que hace calor!'];
 function say(main, sub, cls){
   const t = $('#toast'); t.textContent = main; t.className = 'toast ' + cls;
   if (sub){ const sm = document.createElement('small'); sm.textContent = sub; t.appendChild(sm); }
@@ -723,7 +638,7 @@ function toast(ok, p){
   clearTimeout(toastT); toastT = setTimeout(()=>t.classList.add('hidden'), !ok && S.drink ? 2200 : 1300);
 }
 const CHAIN = [20,50,100,200,300,450,600,800,1000];
-const bs = n => 'Bs ' + n.toLocaleString('es-BO');
+const bs = n => '$' + n.toLocaleString('es');
 const chainVal = () => S.chain ? CHAIN[S.chain-1] : 0;
 const curP = () => { const act = active(); return S.steal || act[S.turn % act.length]; };
 function after(){ // muestra la respuesta un rato y pasa al siguiente
@@ -778,7 +693,7 @@ function endRound(){
   $('#eVote').innerHTML = final ? '<button class="sug" data-duel="1">¡Al duelo final!</button>' : act.map(p=>`<button data-i="${S.players.indexOf(p)}" class="${p===weak?'sug':''}">${esc(p.name)}</button>`).join('');
 }
 $('#eVote').onclick = e => { if (e.target.dataset.duel){ S.round++; startDuel(); return; } const i = e.target.dataset.i; if (i==null) return; eliminate(S.players[+i]); };
-const BYE = ['Andá a llorar al Illimani.','Que el Ekeko te consuele.','Te vas más k’aima que sopa sin sal.','Tranqui: el chaki se pasa, la vergüenza no.','Anda pidiendo yapa de cerebro.','Chau, chau, chaucito.','Andá a comerte una salteña para consolarte.','El Ekeko no te trajo suerte hoy.','Ni el Illimani te salvaba.','Te vas más rápido que el teleférico.','Ya habrá revancha en carnaval.'];
+const BYE = ['Chau, chau, chaucito.','Andá a llorar a otra parte.','Bonit@, pero no te alcanzó.','Tranqui: la cruda se pasa, la vergüenza no.','Te vas más rápido que un ex en problemas.','Tu cerebro pidió vacaciones.','Que te consuele tu crush… si te contesta.'];
 function eliminate(p){
   p.out = true; stopSong(); sfx.sad();
   overlay('¡Ya fuiste!', p.name, BYE[Math.random()*BYE.length|0], 'Seguir', ()=>{
@@ -837,7 +752,7 @@ function winner(p){
   stopSong(); sfx.win(); confetti();
   const rich = [...S.players].sort((a,b)=>b.cash-a.cash)[0];
   const bor = S.drink ? [...S.players].sort((a,b)=>b.tr-a.tr)[0] : null;
-  overlay('¡Ganó!', p.name, `Se lleva todo el banco: ${bs(S.bank)}. Que invite las salteñas.` + (rich.cash ? ` Quien más plata metió: ${rich.name} (${bs(rich.cash)}).` : '') + (bor && bor.tr ? ` El que más tomó: ${bor.name}, con ${bor.tr} tragos.` : ''), 'Jugar otra vez', ()=>{ S=null; show('#sSetup'); playSong('lobby'); renderSetup(); });
+  overlay('¡Ganó!', p.name, `Se lleva todo el banco: ${bs(S.bank)}. Que invite la próxima ronda.` + (rich.cash ? ` Quien más plata metió: ${rich.name} (${bs(rich.cash)}).` : '') + (bor && bor.tr ? ` El que más tomó: ${bor.name}, con ${bor.tr} tragos.` : ''), 'Jugar otra vez', ()=>{ S=null; show('#sSetup'); playSong('lobby'); renderSetup(); });
 }
 
 /* ---------------- CONTROLES ---------------- */

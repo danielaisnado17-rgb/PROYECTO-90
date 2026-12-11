@@ -163,11 +163,11 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
       <label class="small" for="iDur">Primera ronda (minutos) y cuánto baja cada ronda (segundos)</label>
       <div class="prow" style="margin-top:6px"><input id="iDur" type="number" min="1" max="10" step="0.5" value="4"><input id="iDec" type="number" min="0" max="120" step="10" value="30"></div>
       <h2 style="margin-top:16px">Preguntas</h2>
-      <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Cultura general, cuerpo humano, doble sentido, de trampa y verdad o trago.</span></span></label>
+      <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Cultura general, capitales, cosas sucias, tragos, cuerpo humano, doble sentido, de trampa y verdad o trago.</span></span></label>
       <label class="opt"><input type="radio" name="mode" value="own"><span><b>Las hacemos nosotros</b><br><span class="small">La pantalla solo muestra a quién le toca y el marcador.</span></span></label>
       <label class="opt"><input type="checkbox" id="iDrink" checked><span><b>Modo previa: el que responde mal, toma</b><br><span class="small">Cada respuesta incorrecta muestra quién tiene que tomar un trago y lleva la cuenta. Tomen con medida.</span></span></label>
       <h2 style="margin-top:16px">Nivel</h2>
-      <label class="opt"><input type="radio" name="lvl" value="hot" checked><span><b>Picante fuerte</b><br><span class="small">80% calientes: cuerpo humano, doble sentido, farra y verdad o trago. El resto, cultura general.</span></span></label>
+      <label class="opt"><input type="radio" name="lvl" value="hot" checked><span><b>Picante fuerte</b><br><span class="small">80% chistosas y calientes: capitales con chiste, sucias, tragos, cuerpo, doble sentido y verdad o trago. El resto, cultura general.</span></span></label>
       <label class="opt"><input type="radio" name="lvl" value="mix"><span><b>Normal</b><br><span class="small">Todas las preguntas mezcladas.</span></span></label>
       <label class="small" for="iCustom">Preguntas propias (opcional), una por línea: pregunta | respuesta</label>
       <textarea id="iCustom" rows="3" placeholder="¿Quién de la mesa ronca más fuerte? | Dani"></textarea>
@@ -416,7 +416,74 @@ const QUESTIONS = [
 ["Arte", "¿Quién canta «Despacito» con Daddy Yankee?", "Luis Fonsi"],
 ["Arte", "¿Qué banda inglesa tenía a John, Paul, George y Ringo?", "Los Beatles"],
 ["Historia universal", "¿Quién fue el primer presidente de Estados Unidos?", "George Washington"],
-["Historia universal", "¿Qué barco se hundió en 1912 tras chocar con un iceberg?", "El Titanic"]
+["Historia universal", "¿Qué barco se hundió en 1912 tras chocar con un iceberg?", "El Titanic"],
+["Capitales", "Tu crush se fue de vacaciones a la capital de Francia sin ti. ¿Dónde está?", "París"],
+["Capitales", "Tu ex se mudó a la capital de Alemania para olvidarte. ¿Dónde está llorando?", "Berlín"],
+["Capitales", "¿Cuál es la capital de Inglaterra, donde toman té con el meñique levantado?", "Londres"],
+["Capitales", "¿Cuál es la capital de Rusia, donde hace tanto frío que hasta los besos se congelan?", "Moscú"],
+["Capitales", "¿Cuál es la capital de China? Y no vale decir «la de los chinos»", "Pekín (Beijing)"],
+["Capitales", "¿Cuál es la capital de Egipto, donde las momias hacen la previa?", "El Cairo"],
+["Capitales", "¿Cuál es la capital de México, donde el picante es de verdad?", "Ciudad de México"],
+["Capitales", "¿Cuál es la capital de Colombia?", "Bogotá"],
+["Capitales", "¿Cuál es la capital de Venezuela?", "Caracas"],
+["Capitales", "¿Cuál es la capital de Ecuador, la de la mitad del mundo?", "Quito"],
+["Capitales", "¿Cuál es la capital de Uruguay?", "Montevideo"],
+["Capitales", "¿Cuál es la capital de Perú, la del ceviche?", "Lima"],
+["Capitales", "¿Cuál es la capital de Paraguay?", "Asunción"],
+["Capitales", "¿Cuál es la capital de Portugal, la tierra de Cristiano?", "Lisboa"],
+["Capitales", "¿Cuál es la capital de Grecia, donde los dioses andaban casi sin ropa?", "Atenas"],
+["Capitales", "¿Cuál es la capital de Turquía? (Ojo: no es Estambul)", "Ankara"],
+["Capitales", "¿Cuál es la capital de Suiza, el país del chocolate? (Ojo: no es Zúrich)", "Berna"],
+["Capitales", "¿Cuál es la capital de los Países Bajos, famosa por su barrio rojo?", "Ámsterdam"],
+["Capitales", "¿Cuál es la capital de Cuba, donde se baila pegadito?", "La Habana"],
+["Capitales", "¿Cuál es la capital de Corea del Sur, la de los doramas?", "Seúl"],
+["Capitales", "¿En qué capital pasa la película «¿Qué pasó ayer? 2», la de la resaca?", "Bangkok (Tailandia)"],
+["Capitales", "¿Cuál es la capital de Estados Unidos? (No, no es Nueva York)", "Washington D. C."],
+["Capitales", "¿Cuál es la capital de Nueva Zelanda? (No es Auckland)", "Wellington"],
+["Capitales", "¿Cuál es la capital de Jamaica, tierra de Bob Marley?", "Kingston"],
+["Capitales", "¿Cuál es la capital de Irlanda, donde la cerveza negra es religión?", "Dublín"],
+["Capitales", "¿Cuál es la capital de Marruecos? (No es Casablanca)", "Rabat"],
+["Capitales", "¿Cuál es la capital de Ucrania?", "Kiev"],
+["Capitales", "¿En qué país está Las Vegas, donde «lo que pasa ahí se queda ahí»?", "Estados Unidos (Nevada)"],
+["Sucias", "¿Qué animal hace caca en forma de cubitos?", "El wombat"],
+["Sucias", "¿Qué gas hace que los pedos huelan feo?", "El sulfuro de hidrógeno (huele a huevo podrido)"],
+["Sucias", "Completa el dicho: «El que lo huele primero…»", "«…debajo lo tiene»"],
+["Sucias", "¿Qué es el cerumen?", "La cera de las orejas"],
+["Sucias", "¿Qué es la halitosis?", "El mal aliento"],
+["Sucias", "¿Por qué huele feo el sudor?", "Por las bacterias que se lo comen y lo descomponen"],
+["Sucias", "¿Qué está más sucio: tu celular o la tapa del inodoro?", "Muchas veces el celular: tiene más bacterias"],
+["Sucias", "¿Cada cuánto hay que cambiar el cepillo de dientes?", "Cada 3 meses (no cada 3 años, cochin@)"],
+["Sucias", "¿Qué animal se come su propia caca para aprovecharla mejor?", "El conejo"],
+["Sucias", "¿Qué bicho puede vivir varios días sin cabeza?", "La cucaracha"],
+["Sucias", "¿Para qué sirven los mocos?", "Para atrapar polvo y gérmenes antes de que entren"],
+["Sucias", "¿Qué parte del cuerpo tiene más glándulas de sudor?", "Las plantas de los pies"],
+["Sucias", "¿Qué son las lagañas?", "La secreción seca de los ojos que aparece al despertar"],
+["Sucias", "En un chat atrevido, ¿qué verdura se usa como emoji con doble sentido?", "La berenjena 🍆"],
+["Sucias", "En un chat atrevido, ¿qué significa el emoji 🍑?", "Las pompis"],
+["Sucias", "¿Qué día es el Día Internacional del Beso?", "El 13 de abril"],
+["Sucias", "¿Qué es el «walk of shame», o «camino de la vergüenza»?", "Volver a casa al día siguiente con la ropa de la noche anterior"],
+["Sucias", "¿Qué es un «mañanero»?", "Un encuentro romántico apenas te despiertas"],
+["Sucias", "¿Por qué da tanta sed con la resaca?", "Porque el alcohol deshidrata"],
+["Tragos", "¿Cuál es la bebida alcohólica más tomada del mundo?", "La cerveza"],
+["Tragos", "¿Qué país toma más cerveza por persona?", "República Checa"],
+["Tragos", "¿De qué se hace el vodka, tradicionalmente?", "De papa o de cereales"],
+["Tragos", "¿Qué llevan los tragos «Sex on the beach»?", "Vodka y licor de durazno, con jugos de naranja y arándano"],
+["Tragos", "¿Cómo se llama el trago de tequila con jugo de naranja y granadina?", "Tequila Sunrise"],
+["Tragos", "¿Qué trago cubano lleva ron, menta, limón, azúcar y soda?", "El mojito"],
+["Tragos", "¿Qué es un «Cuba libre»?", "Ron con cola y limón"],
+["Tragos", "¿Qué trago lleva tequila, licor de naranja y limón, con sal en el borde?", "La margarita"],
+["Tragos", "¿De qué país es el whisky escocés? Fácil, pero ya estás mareado", "De Escocia"],
+["Tragos", "¿De qué se hace el champán?", "De uva (vino espumoso de la región de Champaña, Francia)"],
+["Chistosas", "¿Qué animal duerme hasta 20 horas al día, como tú después de una farra?", "El koala"],
+["Chistosas", "¿Qué animal grande no puede saltar?", "El elefante"],
+["Chistosas", "¿Cuál es el único mamífero que vuela?", "El murciélago"],
+["Chistosas", "¿De qué color es la sangre del pulpo?", "Azul"],
+["Chistosas", "¿Qué pez tiene fama de tener memoria de 3 segundos (aunque es mentira)?", "El pez dorado"],
+["Chistosas", "¿El tomate es fruta o verdura?", "Fruta (para los botánicos)"],
+["Chistosas", "¿Cuál de estas es una baya: la frutilla o el plátano?", "El plátano"],
+["Chistosas", "¿Los pingüinos pueden volar?", "No: nadan"],
+["Chistosas", "¿Qué animal tiene las huellas digitales casi iguales a las humanas?", "El koala"],
+["Chistosas", "¿Cuántas patas tiene un ciempiés?", "Casi nunca 100: depende de la especie"]
 ];
 
 const $ = s => document.querySelector(s);
@@ -544,7 +611,7 @@ function newGame(){
   startRound();
 }
 const active = () => S.players.filter(p=>!p.out);
-const HOT = ['Cuerpo','Picante fuerte','Doble sentido','Verdad o trago'];
+const HOT = ['Cuerpo','Picante fuerte','Doble sentido','Verdad o trago','Capitales','Sucias','Tragos','Chistosas'];
 function nextQ(){
   if (S.hot && Math.random() < .8){
     if (!S.poolH.length) S.poolH = shuffle(QUESTIONS.filter(q=>HOT.includes(q[0])));

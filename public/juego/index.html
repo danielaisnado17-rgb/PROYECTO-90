@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Ya fuiste! El quiz boliviano</title>
+<meta name="claude:search" content="Juego de preguntas por eliminación para jugar en grupo y mostrar en una TV: cada jugador responde por turnos contra el reloj, el presentador marca correcto o incorrecto y al final de cada ronda el grupo elimina a uno. Preguntas de cultura general y de historia, geografía, comida y fútbol de Bolivia, con música chiptune y duelo final. Colores rojo, amarillo y verde, letras grandes estilo programa de concurso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#7d1015;--bg2:#5e0b0f;--yel:#ffd21f;--grn:#0f9a4f;--red:#e8392c;--ink:#fff8e6;--mute:#f3c9b8;--card:#931a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.disp{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;font-weight:900;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 20px;color:#2a0405;background:var(--yel)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid #fff;outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);border:2px solid #ffffff55}
+button:disabled{opacity:.4;cursor:default}
+input,textarea{font:inherit;font-size:17px;color:#2a0405;background:#fff8e6;border:0;border-radius:10px;padding:10px 12px;width:100%}
+.hidden{display:none!important}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px clamp(12px,3vw,32px);background:var(--bg2);border-bottom:6px solid var(--yel)}
+header .logo{font-family:"Lilita One";font-size:26px;color:var(--yel);margin-inline-end:auto;letter-spacing:.5px}
+header .logo span{color:#fff}
+.flag{display:flex;height:8px}.flag i{flex:1}.flag i:nth-child(1){background:var(--red)}.flag i:nth-child(2){background:var(--yel)}.flag i:nth-child(3){background:var(--grn)}
+main{max-width:1500px;margin:0 auto;padding:clamp(12px,2.5vw,32px)}
+
+/* setup */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.hero h1{font-size:clamp(56px,10vw,130px);color:var(--yel);text-shadow:0 6px 0 #3d0508}
+.hero p.lead{font-size:clamp(18px,2vw,24px);max-width:30ch;margin:10px 0 0}
+.stage{position:relative;aspect-ratio:4/3;background:var(--bg2);border-radius:28px;overflow:hidden;border:6px solid var(--yel)}
+.stage svg{width:100%;height:100%;display:block}
+.panel{background:var(--card);border-radius:20px;padding:clamp(14px,2vw,24px);margin-top:24px}
+.panel h2{font-size:28px;color:var(--yel);margin-bottom:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.prow{display:flex;gap:8px;margin-bottom:8px}.prow button{min-width:48px;padding:0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.steps div{background:var(--bg2);border-radius:12px;padding:8px 12px;font-weight:800}
+.steps b{display:block;color:var(--yel);font-size:22px;font-family:"Lilita One";font-weight:400}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+label.opt input{width:22px;height:22px;margin-top:3px;flex:none}
+.small{font-size:14px;color:var(--mute)}
+.go{font-size:28px;font-family:"Lilita One";font-weight:400;padding:14px 40px;margin-top:18px;box-shadow:0 6px 0 #9b7a00}
+
+/* game */
+.game{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(14px,2vw,28px)}
+.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.top h2{font-size:clamp(30px,4vw,52px)}
+.top .sub{color:var(--mute);font-weight:800}
+.clock{margin-inline-start:auto;font-family:"Lilita One";font-size:clamp(56px,9vw,120px);color:var(--yel);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 5px 0 #3d0508}
+.clock.hot{color:#fff;animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.07);color:var(--yel)}}
+.bar{height:16px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--yel) 50%,var(--grn));transition:width .25s linear}
+.turn{font-size:clamp(22px,2.6vw,32px);font-weight:900}
+.turn b{font-family:"Lilita One";font-weight:400;color:var(--yel);font-size:1.6em;display:inline-block;animation:pop .4s}
+@keyframes pop{from{transform:scale(.6)}}
+.qcard{background:#fff8e6;color:#2a0405;border-radius:24px;padding:clamp(18px,3vw,36px);margin-top:12px;min-height:280px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 0 #3d0508}
+.chip{align-self:flex-start;background:var(--grn);color:#fff;border-radius:99px;padding:4px 14px;font-weight:900;font-size:15px}
+.qtext{font-size:clamp(26px,3.4vw,46px);font-weight:900;line-height:1.15}
+.ans{margin-top:auto;border:3px dashed #2a040544;border-radius:16px;padding:12px 16px;font-size:clamp(20px,2.4vw,30px);font-weight:800}
+.ans.show{border:3px solid var(--grn);background:#d9f5e4}
+.ans em{font-style:normal;color:#7d1015}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.actions button{font-size:clamp(20px,2.2vw,28px);padding:14px 26px}
+.ok{background:var(--grn);color:#fff;box-shadow:0 6px 0 #06552a}
+.no{background:var(--red);color:#fff;box-shadow:0 6px 0 #7a160f}
+.keys{margin-top:14px}
+.players{display:grid;gap:10px;align-content:start}
+.pl{background:var(--card);border-radius:18px;padding:12px 16px;border:4px solid transparent;transition:transform .2s}
+.pl.now{border-color:var(--yel);transform:scale(1.03);background:#a8222a}
+.pl.out{opacity:.35;filter:grayscale(1)}
+.pl .n{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pl .n h3{font-size:clamp(24px,2.4vw,34px)}
+.pl .n span{font-weight:800;color:var(--mute);font-size:15px;white-space:nowrap}
+.ticks{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;min-height:30px}
+.ticks i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:18px;animation:pop .3s}
+.ticks .y{background:var(--yel);color:#2a0405}.ticks .x{background:#3d0508;color:#ff8b80}
+
+/* round end */
+.center{text-align:center;max-width:1000px;margin:0 auto}
+.center h2{font-size:clamp(40px,6vw,80px);color:var(--yel)}
+.rows{display:grid;gap:10px;margin:24px 0;text-align:start}
+.row{display:grid;grid-template-columns:minmax(90px,180px) minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:900;font-size:22px}
+.row .track{background:var(--bg2);border-radius:99px;height:34px;overflow:hidden}
+.row .track i{display:block;height:100%;background:var(--yel);border-radius:99px}
+.row.weak .track i{background:var(--red)}
+.vote{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
+.vote button{font-size:24px;padding:14px 26px;background:#fff8e6}
+.vote button.sug{background:var(--red);color:#fff}
+
+/* duel */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.duel .pl{text-align:center}
+.dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.dots i{width:40px;height:40px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:22px}
+.dots i.y{background:var(--grn)}.dots i.x{background:#3d0508;color:#ff8b80}
+
+/* overlays */
+.ov{position:fixed;inset:0;display:grid;place-items:center;background:#3d0508ee;z-index:20;padding:20px;text-align:center}
+.ov h2{font-size:clamp(60px,12vw,170px);color:var(--yel);animation:drop .6s cubic-bezier(.3,1.6,.5,1)}
+.ov .who{font-family:"Lilita One";font-size:clamp(40px,7vw,96px);color:#fff}
+.ov p{font-size:clamp(20px,2.4vw,30px);font-weight:800;margin:10px 0 24px}
+@keyframes drop{from{transform:translateY(-60px) scale(.5);opacity:0}}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media (max-width:860px){.hero,.game{grid-template-columns:minmax(0,1fr)}.duel{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="flag"><i></i><i></i><i></i></div>
+<header>
+  <div class="logo">¡Ya fuiste! <span>· el quiz boliviano</span></div>
+  <button class="ghost" id="bMusic">Música: sí</button>
+  <button class="ghost hidden" id="bPause">Pausa</button>
+  <button class="ghost" id="bFull">Pantalla completa</button>
+  <button class="ghost hidden" id="bHome">Reiniciar</button>
+</header>
+
+<main>
+<!-- SETUP -->
+<section id="sSetup">
+  <div class="hero">
+    <div>
+      <h1>¡Ya fuiste!</h1>
+      <p class="lead">Preguntas de Bolivia y cultura general contra el reloj. Cada ronda, el más flojo se va a su casa. Al final queda uno.</p>
+      <button class="go" id="bStart">¡Empezar!</button>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 400 300">
+        <rect width="400" height="300" fill="#5e0b0f"/>
+        <g opacity=".25" fill="#ffd21f"><path d="M200 0 L120 300 L160 300Z"/><path d="M200 0 L240 300 L280 300Z"/></g>
+        <path d="M0 230 L60 150 L95 190 L150 110 L200 170 L250 90 L300 160 L340 130 L400 200 L400 300 L0 300Z" fill="#3d0508"/>
+        <path d="M250 90 L270 118 L258 112 L250 125 L240 112 L232 116Z" fill="#fff8e6"/>
+        <g id="pods"></g>
+        <rect x="0" y="280" width="134" height="20" fill="#e8392c"/><rect x="133" y="280" width="134" height="20" fill="#ffd21f"/><rect x="266" y="280" width="134" height="20" fill="#0f9a4f"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h2>Jugadores</h2>
+      <div id="plist"></div>
+      <button class="ghost" id="bAdd">+ Agregar jugador</button>
+    </div>
+    <div class="panel">
+      <h2>Rondas</h2>
+      <div class="steps" id="steps"></div>
+      <label class="small" for="iDur">Primera ronda (minutos) y cuánto baja cada ronda (segundos)</label>
+      <div class="prow" style="margin-top:6px"><input id="iDur" type="number" min="1" max="10" step="0.5" value="4"><input id="iDec" type="number" min="0" max="120" step="10" value="30"></div>
+      <h2 style="margin-top:16px">Preguntas</h2>
+      <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Bolivia (historia, geografía, comida, fútbol, fiestas) y cultura general.</span></span></label>
+      <label class="opt"><input type="radio" name="mode" value="own"><span><b>Las hacemos nosotros</b><br><span class="small">La pantalla solo muestra a quién le toca y el marcador.</span></span></label>
+      <label class="small" for="iCustom">Preguntas propias (opcional), una por línea: pregunta | respuesta</label>
+      <textarea id="iCustom" rows="3" placeholder="¿Quién se comió la última salteña? | Dani"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="sGame" class="hidden">
+  <div class="top">
+    <div><h2 id="gRound">Ronda 1</h2><div class="sub" id="gSub"></div></div>
+    <div class="clock" id="gClock">4:00</div>
+  </div>
+  <div class="bar"><i id="gBar" style="width:100%"></i></div>
+  <div class="game">
+    <div>
+      <div class="turn" id="gTurn"></div>
+      <div class="qcard" id="gCard">
+        <span class="chip" id="gCat"></span>
+        <div class="qtext" id="gQ"></div>
+        <div class="ans" id="gA"></div>
+      </div>
+      <div class="actions" id="gReady"><button class="go" id="bGo" style="margin:0">¡Arrancar ronda!</button></div>
+      <div class="actions hidden" id="gAct">
+        <button class="ok" id="bOk">✓ Correcto</button>
+        <button class="no" id="bNo">✗ Incorrecto</button>
+        <button class="ghost" id="bShow">Ver respuesta</button>
+        <button class="ghost" id="bSkip">Otra pregunta</button>
+      </div>
+      <div class="small keys">Teclado: C correcto · X incorrecto · espacio ver respuesta · O otra pregunta · P pausa · M música · F pantalla completa</div>
+    </div>
+    <div class="players" id="gPlayers"></div>
+  </div>
+</section>
+
+<!-- ROUND END -->
+<section id="sEnd" class="hidden center">
+  <h2 id="eTitle">¡Se acabó el tiempo!</h2>
+  <p class="turn" id="eSub"></p>
+  <div class="rows" id="eRows"></div>
+  <p class="turn" id="eVoteT">Voten. ¿Quién se va?</p>
+  <div class="vote" id="eVote"></div>
+</section>
+
+<!-- DUEL -->
+<section id="sDuel" class="hidden center">
+  <h2 id="dTitle">Duelo final</h2>
+  <p class="turn" id="dSub">5 preguntas cada uno. Si empatan, muerte súbita.</p>
+  <div class="duel" id="dBoard"></div>
+</section>
+</main>
+
+<div class="ov hidden" id="ov"><div><h2 id="ovT"></h2><div class="who" id="ovW"></div><p id="ovP"></p><button class="go" id="ovB">Seguir</button></div></div>
+<canvas id="conf" class="hidden"></canvas>
+
+<script>
+{
+const QUESTIONS = [
+// Historia de Bolivia
+["Historia","¿En qué guerra luchó Eduardo Abaroa?","En la Guerra del Pacífico (1879), contra Chile"],
+["Historia","¿Qué puente defendió Eduardo Abaroa en Calama?","El puente del Topáter"],
+["Historia","Completa la frase de Abaroa: «¿Rendirme yo? ¡Que se rinda su…»","«…abuela, carajo!»"],
+["Historia","¿Quién fue Bartolina Sisa?","Lideresa aymara que encabezó la rebelión indígena y el cerco a La Paz en 1781"],
+["Historia","¿Con qué líder indígena estaba casada Bartolina Sisa?","Con Túpac Katari"],
+["Historia","¿Cuál era el nombre real de Túpac Katari?","Julián Apaza"],
+["Historia","El Día Internacional de la Mujer Indígena se celebra en honor a Bartolina Sisa. ¿Qué día es?","El 5 de septiembre"],
+["Historia","¿En qué fecha se independizó Bolivia?","El 6 de agosto de 1825"],
+["Historia","¿En honor a quién se llama Bolivia?","Simón Bolívar"],
+["Historia","¿Quién fue el primer presidente de Bolivia?","Simón Bolívar (le siguió Antonio José de Sucre)"],
+["Historia","¿Qué heroína de la independencia peleó como guerrillera y llegó a teniente coronel?","Juana Azurduy de Padilla"],
+["Historia","¿Quién encabezó la revolución del 16 de julio de 1809 en La Paz?","Pedro Domingo Murillo"],
+["Historia","Completa la frase de Murillo: «La tea que dejo encendida…»","«…nadie la podrá apagar»"],
+["Historia","¿En qué ciudad fue el grito libertario del 25 de mayo de 1809?","En Chuquisaca (hoy Sucre)"],
+["Historia","¿Contra qué país peleó Bolivia la Guerra del Chaco?","Paraguay (1932–1935)"],
+["Historia","¿Contra qué país fue la Guerra del Acre?","Brasil"],
+["Historia","¿Qué perdió Bolivia en la Guerra del Pacífico?","Su costa, el departamento del Litoral: la salida al mar"],
+["Historia","¿Qué día se recuerda el Día del Mar?","El 23 de marzo"],
+["Historia","¿En qué año fue la Revolución Nacional?","1952"],
+["Historia","¿Qué presidente creó la Confederación Perú-Boliviana?","Andrés de Santa Cruz"],
+["Historia","¿En qué pueblo boliviano murió el Che Guevara en 1967?","La Higuera (Santa Cruz)"],
+["Historia","¿Qué cultura construyó la Puerta del Sol?","Tiwanaku"],
+["Historia","¿Desde qué año el país se llama Estado Plurinacional de Bolivia?","Desde 2009"],
+["Historia","¿Qué cerro llenó de plata a Potosí en la Colonia?","El Cerro Rico (Sumaj Orcko)"],
+["Historia","¿Qué quiere decir la frase «vale un Potosí»?","Que vale muchísimo"],
+["Historia","¿Quién fue el primer presidente indígena de Bolivia?","Evo Morales (2006)"],
+// Geografía
+["Geografía","¿Cuál es la capital constitucional de Bolivia?","Sucre"],
+["Geografía","¿Qué ciudad es la sede de gobierno?","La Paz"],
+["Geografía","¿Cuántos departamentos tiene Bolivia?","9"],
+["Geografía","Nombra los 5 países con los que limita Bolivia","Perú, Brasil, Paraguay, Argentina y Chile"],
+["Geografía","¿Cuál es el lago navegable más alto del mundo, que Bolivia comparte con Perú?","El lago Titicaca"],
+["Geografía","¿Cuál es el salar más grande del mundo?","El Salar de Uyuni (Potosí)"],
+["Geografía","¿Cuál es la montaña más alta de Bolivia?","El nevado Sajama (6.542 m)"],
+["Geografía","¿Qué nevado aparece en todas las postales de La Paz?","El Illimani"],
+["Geografía","¿Cuál es la capital del Beni?","Trinidad"],
+["Geografía","¿Cuál es la capital de Pando?","Cobija"],
+["Geografía","¿En qué departamento está la Laguna Colorada, llena de flamencos?","Potosí"],
+["Geografía","¿En qué ciudad está el Cristo de la Concordia?","Cochabamba"],
+["Geografía","¿Qué ciudad está pegada a La Paz, arriba en el altiplano?","El Alto"],
+["Geografía","¿De qué departamento es capital Sucre?","Chuquisaca"],
+["Geografía","¿En qué departamento está el Parque Nacional Madidi?","La Paz"],
+["Geografía","¿En qué ciudad está Cal Orck'o, el muro con huellas de dinosaurios?","Sucre"],
+["Geografía","¿En qué departamento están las Misiones Jesuíticas de Chiquitos?","Santa Cruz"],
+["Geografía","¿En qué departamento está el Fuerte de Samaipata?","Santa Cruz"],
+["Geografía","¿Qué isla del Titicaca es, según la leyenda, la cuna del sol?","La Isla del Sol"],
+["Geografía","¿Qué es el «surazo»?","Un viento frío del sur que hace bajar la temperatura de golpe en el oriente"],
+["Geografía","¿Qué mineral del Salar de Uyuni se usa para baterías de celulares y autos?","El litio"],
+// Cultura
+["Cultura","¿Cuáles son los colores de la bandera, de arriba abajo?","Rojo, amarillo y verde"],
+["Cultura","¿Cuáles son las dos flores nacionales de Bolivia?","La kantuta y el patujú"],
+["Cultura","¿Qué ave aparece en el escudo de Bolivia?","El cóndor de los Andes"],
+["Cultura","¿Cómo se llama la bandera de cuadritos de colores de los pueblos andinos?","La wiphala"],
+["Cultura","¿Cuál es la moneda de Bolivia?","El boliviano"],
+["Cultura","¿Cuántos idiomas oficiales reconoce la Constitución?","37: el castellano y 36 idiomas indígenas"],
+["Cultura","¿Cómo empieza el himno nacional?","«Bolivianos, el hado propicio…»"],
+["Cultura","¿Qué carnaval fue declarado Obra Maestra del Patrimonio de la Humanidad por la UNESCO?","El Carnaval de Oruro (2001)"],
+["Cultura","¿Qué danza usa máscaras de diablos con cuernos y ojos saltones?","La diablada"],
+["Cultura","¿Qué danza nació de una pelea ritual en el norte de Potosí?","El tinku"],
+["Cultura","¿Qué gran fiesta folklórica se baila en La Paz en honor al Señor del Gran Poder?","La Entrada del Gran Poder"],
+["Cultura","¿Cómo se llama el diosito de la abundancia de la feria de Alasitas?","El Ekeko"],
+["Cultura","¿Qué día empieza la feria de Alasitas en La Paz?","El 24 de enero"],
+["Cultura","¿Qué virgen se celebra en agosto en Quillacollo?","La Virgen de Urkupiña"],
+["Cultura","¿Cómo les dicen a los de Tarija?","Chapacos"],
+["Cultura","¿Cómo les dicen a los de Santa Cruz?","Cambas"],
+["Cultura","¿Qué es la «ch'alla»?","Un ritual para agradecer a la Pachamama, rociando alcohol o confites (por ejemplo en carnaval)"],
+["Cultura","¿Qué se celebra cada 21 de junio en Tiwanaku?","El Año Nuevo Andino Amazónico (Willkakuti)"],
+["Cultura","¿Qué son las «cholitas luchadoras»?","Luchadoras de lucha libre que pelean con pollera, famosas en El Alto"],
+["Cultura","¿Qué sombrero usa la chola paceña?","El bombín (tipo borsalino)"],
+["Cultura","¿Qué significa «Pachamama»?","Madre Tierra"],
+["Cultura","¿Qué significa «¡Chuta!»?","Una expresión de sorpresa o de fastidio"],
+["Cultura","¿Quién escribió la novela «Raza de bronce»?","Alcides Arguedas"],
+["Cultura","¿Qué grupo boliviano canta «Llorando se fue»?","Los Kjarkas"],
+["Cultura","¿Qué instrumento de cuerdas pequeño se hacía con caparazón de quirquincho?","El charango"],
+["Cultura","¿Qué baile típico de Tarija tiene su propia versión «chapaca»?","La cueca"],
+// Comida
+["Comida","¿Qué empanada jugosa se come a media mañana y se chorrea si no sabes?","La salteña"],
+["Comida","¿Con qué se acompaña el api?","Con pastel (o buñuelo)"],
+["Comida","¿De qué ciudad es el silpancho?","Cochabamba"],
+["Comida","¿De qué ciudad es el pique macho?","Cochabamba"],
+["Comida","¿Qué plato cruceño lleva arroz, charque o carne y huevo frito?","El majadito"],
+["Comida","¿Qué licor de uva es típico de Tarija?","El singani"],
+["Comida","¿Qué refresco se hace con durazno deshidratado?","El mocochinchi"],
+["Comida","¿Qué es el chuño?","Papa deshidratada por congelamiento"],
+["Comida","¿Qué plato orureño lleva charque, mote, papa y huevo?","El charquekan"],
+["Comida","¿De qué está hecho el cuñapé?","De almidón de yuca y queso"],
+["Comida","¿Cuál es el ingrediente estrella de la sopa que lleva papitas fritas encima?","El maní (sopa de maní)"],
+["Comida","¿Qué bebida fermentada se hace de maíz?","La chicha"],
+["Comida","¿Qué hoja se pijcha o acullica?","La hoja de coca"],
+["Comida","¿De qué es el famoso sándwich de chola paceño?","De carne de cerdo (chancho) al horno"],
+["Comida","¿Qué plato paceño picante lleva carne de cerdo, mote y chuño?","El fricasé"],
+["Comida","¿Qué empanada frita con relleno jugoso es la rival de la salteña?","La tucumana"],
+// Fútbol y actualidad
+["Fútbol","¿A qué Mundial clasificó Bolivia en las eliminatorias de 1993?","Estados Unidos 1994"],
+["Fútbol","¿Quién hizo el primer gol de Bolivia en un Mundial?","Erwin «Platini» Sánchez, contra España en 1994"],
+["Fútbol","¿Cuál era el apodo de Marco Antonio Etcheverry?","«El Diablo»"],
+["Fútbol","¿Qué torneo ganó Bolivia como local en 1963?","La Copa América"],
+["Fútbol","¿A qué club le dicen «La Academia»?","Al Club Bolívar"],
+["Fútbol","¿A qué club le dicen «El Tigre»?","The Strongest"],
+["Fútbol","¿Cómo se llama el estadio de La Paz, a unos 3.600 metros de altura?","Hernando Siles"],
+["Actualidad","¿Cómo se llama la red de teleféricos de La Paz y El Alto?","Mi Teleférico"],
+// Cultura general
+["General","¿Cuál es el planeta más grande del sistema solar?","Júpiter"],
+["General","¿Cuántos lados tiene un hexágono?","6"],
+["General","¿Quién pintó la Mona Lisa?","Leonardo da Vinci"],
+["General","¿Cuál es el océano más grande?","El Pacífico"],
+["General","¿Cuál es el río más caudaloso del mundo?","El Amazonas"],
+["General","¿Cuál es el símbolo químico del oro?","Au"],
+["General","¿Cuántos huesos tiene un adulto?","206"],
+["General","¿Cuál es la capital de Paraguay?","Asunción"],
+["General","¿Cuál es la capital de Perú?","Lima"],
+["General","¿En qué año llegó Colón a América?","1492"],
+["General","¿Cuántos minutos tiene un día?","1.440"],
+["General","¿Quién escribió «Cien años de soledad»?","Gabriel García Márquez"],
+["General","¿Cuál es el animal terrestre más rápido?","El guepardo"],
+["General","¿Cuánto es 7 × 8?","56"],
+["General","¿Cuántos jugadores tiene un equipo de fútbol en la cancha?","11"],
+["General","¿Qué gas necesitamos respirar para vivir?","El oxígeno"],
+["General","¿Cuántos continentes hay?","5 (o 6/7 según cómo se cuenten)"],
+["General","¿Cuál es el país más grande del mundo?","Rusia"]
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+const store = { get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
+
+/* ---------------- AUDIO ---------------- */
+let AC = null, master, musicGain, sfxGain, noiseBuf;
+let musicOn = store.get('yf_music', true);
+const NOTE = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const freq = n => { const m = /([A-G])(#?)(\d)/.exec(n); const midi = 12*(+m[3]+1) + NOTE[m[1]] + (m[2]?1:0); return 440*Math.pow(2,(midi-69)/12); };
+function initAudio(){
+  if (AC) { if (AC.state==='suspended') AC.resume(); return; }
+  try { AC = new (window.AudioContext||window.webkitAudioContext)(); } catch(e){ return; }
+  master = AC.createGain(); master.gain.value = .8; master.connect(AC.destination);
+  musicGain = AC.createGain(); musicGain.gain.value = musicOn ? .5 : 0; musicGain.connect(master);
+  sfxGain = AC.createGain(); sfxGain.gain.value = .9; sfxGain.connect(master);
+  noiseBuf = AC.createBuffer(1, AC.sampleRate*.2, AC.sampleRate);
+  const d = noiseBuf.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+}
+function tone(f, t, dur, type, vol, dest, slideTo){
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t+.01);
+  g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t+dur+.02);
+}
+function hat(t, vol){
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  s.buffer = noiseBuf; f.type='highpass'; f.frequency.value = 7000;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t+.05);
+  s.connect(f); f.connect(g); g.connect(musicGain); s.start(t); s.stop(t+.06);
+}
+const CH = {C:['C3','C4','E4','G4'],F:['F2','F3','A3','C4'],G:['G2','G3','B3','D4'],Am:['A2','A3','C4','E4'],Dm:['D3','D4','F4','A4'],E:['E2','E3','G#3','B3']};
+// Melodías originales: 8 corcheas por compás, 4 compases
+const SONGS = {
+  lobby:{bpm:116, chords:['C','F','G','C'], mel:'E5 . G5 E5 C5 . D5 E5 F5 . A5 F5 D5 . E5 F5 G5 G5 E5 C5 D5 . G4 . C5 . E5 G5 C6 . . .'},
+  round:{bpm:146, chords:['C','Am','F','G'], mel:'C5 C5 G4 . A4 B4 C5 . E5 E5 D5 C5 A4 . C5 . F5 E5 D5 C5 A4 . F4 . D5 . B4 G4 D5 . G5 .'},
+  duel:{bpm:132, chords:['Am','Am','Dm','E'], mel:'A4 . C5 E5 A5 . G5 E5 F5 . D5 F5 A5 . G5 F5 E5 . B4 . E5 . G#5 . A5 . E5 C5 A4 . . .'}
+};
+const music = { song:null, step:0, next:0, timer:null, speed:1 };
+function playSong(name){
+  initAudio(); if (!AC) return;
+  if (music.song === SONGS[name] && music.timer) return;
+  stopSong(); music.song = SONGS[name]; music.step = 0; music.speed = 1; music.next = AC.currentTime + .05;
+  const mel = music.song.mel.split(' ');
+  music.timer = setInterval(() => {
+    while (music.next < AC.currentTime + .12){
+      const s = music.song, i = music.step % 32, t = music.next, e = 60/(s.bpm*music.speed)/2;
+      const ch = CH[s.chords[(i/8|0)%4]], b = i%8;
+      if (b===0) tone(freq(ch[0]), t, e*1.6, 'triangle', .55, musicGain);
+      if (b===4) tone(freq(ch[0])*1.5, t, e*1.6, 'triangle', .45, musicGain);
+      if (b===2||b===6) ch.slice(1).forEach(n => tone(freq(n), t, e*.6, 'square', .045, musicGain));
+      if (i%2) hat(t, .12);
+      if (mel[i] && mel[i] !== '.') tone(freq(mel[i]), t, e*.9, 'square', .12, musicGain);
+      music.step++; music.next += e;
+    }
+  }, 25);
+}
+function stopSong(){ clearInterval(music.timer); music.timer = null; music.song = null; }
+const sfx = {
+  ok(){ if(!AC)return; const t=AC.currentTime; ['C6','E6','G6','C7'].forEach((n,i)=>tone(freq(n),t+i*.07,.18,'square',.18,sfxGain)); },
+  no(){ if(!AC)return; const t=AC.currentTime; tone(140,t,.25,'sawtooth',.3,sfxGain); tone(105,t+.22,.4,'sawtooth',.3,sfxGain); },
+  tick(){ if(!AC)return; tone(1500,AC.currentTime,.05,'square',.15,sfxGain); },
+  buzz(){ if(!AC)return; const t=AC.currentTime; tone(90,t,1.1,'sawtooth',.35,sfxGain); tone(93,t,1.1,'square',.2,sfxGain); },
+  start(){ if(!AC)return; const t=AC.currentTime; ['G4','C5','E5','G5'].forEach((n,i)=>tone(freq(n),t+i*.1,.25,'square',.16,sfxGain)); tone(freq('C6'),t+.4,.6,'square',.16,sfxGain); },
+  sad(){ // trombón triste
+    if(!AC)return; const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain(), f=AC.createBiquadFilter();
+    f.type='lowpass'; f.frequency.value=1100; o.type='sawtooth';
+    const ns=[293.7,277.2,261.6,246.9]; ns.forEach((n,i)=>o.frequency.setValueAtTime(n,t+i*.5));
+    const lfo=AC.createOscillator(), lg=AC.createGain(); lfo.frequency.value=6; lg.gain.setValueAtTime(0,t); lg.gain.setValueAtTime(7,t+1.55);
+    lfo.connect(lg); lg.connect(o.frequency);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.35,t+.05); g.gain.setValueAtTime(.35,t+2.6); g.gain.linearRampToValueAtTime(0,t+3);
+    o.connect(f); f.connect(g); g.connect(sfxGain); o.start(t); lfo.start(t); o.stop(t+3.05); lfo.stop(t+3.05);
+  },
+  win(){ if(!AC)return; const t=AC.currentTime; [['C5',0],['C5',.15],['C5',.3],['C5',.45],['G#4',.7],['A#4',.95],['C5',1.2],['A#4',1.45],['C5',1.6]].forEach(([n,d],i)=>tone(freq(n),t+d,i===8?1:.16,'square',.18,sfxGain)); }
+};
+function setMusic(on){
+  musicOn = on; store.set('yf_music', on); $('#bMusic').textContent = 'Música: ' + (on?'sí':'no');
+  if (musicGain) musicGain.gain.value = on ? .5 : 0;
+}
+
+/* ---------------- STATE ---------------- */
+let names = store.get('yf_names', ['Carlos','Diego','Romy','Dani','Carla']);
+let S = null; // partida
+let clockT = null;
+
+function durations(n){
+  const first = Math.max(30, (+$('#iDur').value||4)*60), dec = Math.max(0, +$('#iDec').value||0);
+  return Array.from({length:Math.max(1,n-1)}, (_,i) => Math.max(60, first - dec*i));
+}
+function renderSetup(){
+  $('#plist').innerHTML = names.map((n,i)=>`<div class="prow"><input data-i="${i}" value="${esc(n)}" maxlength="16" aria-label="Jugador ${i+1}"><button class="ghost" data-del="${i}" aria-label="Quitar">×</button></div>`).join('');
+  const d = durations(names.length);
+  $('#steps').innerHTML = d.map((s,i)=>`<div>Ronda ${i+1}<b>${fmt(s)}</b></div>`).join('') + `<div>Ronda ${d.length+1}<b>Duelo final</b></div>`;
+  $('#bStart').disabled = names.filter(n=>n.trim()).length < 2;
+  const cols=['#e8392c','#ffd21f','#0f9a4f','#fff8e6','#f39a2b','#6fd3a0','#ff7b9c','#9ec7ff'];
+  const k=names.length, w=360/k;
+  $('#pods').innerHTML = names.map((n,i)=>{const x=20+w*i+w/2;return `<g><circle cx="${x}" cy="205" r="${Math.min(22,w/3)}" fill="${cols[i%8]}"/><rect x="${x-w*.38}" y="232" width="${w*.76}" height="48" rx="6" fill="#931a1f" stroke="#ffd21f" stroke-width="3"/><text x="${x}" y="262" text-anchor="middle" font-family="Lilita One" font-size="${Math.min(18,w/5)}" fill="#fff8e6">${esc(n.slice(0,9))}</text></g>`}).join('');
+}
+$('#plist').addEventListener('input', e => { if (e.target.dataset.i!=null){ names[+e.target.dataset.i] = e.target.value; store.set('yf_names', names); renderSetupLight(); }});
+function renderSetupLight(){ const f=document.activeElement; renderSetup(); if(f&&f.dataset.i!=null){const el=document.querySelector(`#plist input[data-i="${f.dataset.i}"]`); el.focus(); el.setSelectionRange(el.value.length,el.value.length);} }
+$('#plist').addEventListener('click', e => { const d = e.target.dataset.del; if (d!=null && names.length>2){ names.splice(+d,1); store.set('yf_names',names); renderSetup(); }});
+$('#bAdd').onclick = () => { if (names.length<8){ names.push('Jugador '+(names.length+1)); store.set('yf_names',names); renderSetup(); }};
+$('#iDur').oninput = $('#iDec').oninput = renderSetup;
+
+function show(id){ ['#sSetup','#sGame','#sEnd','#sDuel'].forEach(s=>$(s).classList.toggle('hidden', s!==id)); $('#bPause').classList.toggle('hidden', id!=='#sGame'); $('#bHome').classList.toggle('hidden', id==='#sSetup'); }
+
+function newGame(){
+  initAudio();
+  const ps = names.map(n=>n.trim()).filter(Boolean);
+  const custom = $('#iCustom').value.split('\n').map(l=>l.split('|')).filter(p=>p[0].trim()).map(p=>['De la casa',p[0].trim(),(p[1]||'—').trim()]);
+  S = {
+    mode: document.querySelector('input[name=mode]:checked').value,
+    players: ps.map(n=>({name:n,total:0,ok:0,no:0,out:false,d:[]})),
+    durs: durations(ps.length), round: 0, turn: 0,
+    pool: shuffle([...custom, ...QUESTIONS]), custom, q: null, revealed:false,
+    left: 0, endAt: 0, running:false, paused:false, lastTick: null
+  };
+  startRound();
+}
+const active = () => S.players.filter(p=>!p.out);
+function nextQ(){
+  if (!S.pool.length) S.pool = shuffle([...S.custom, ...QUESTIONS]);
+  S.q = S.pool.pop(); S.revealed = false;
+}
+function startRound(){
+  S.players.forEach(p=>{p.ok=0;p.no=0;});
+  S.left = S.durs[S.round]; S.running=false; S.paused=false; S.turn=0;
+  show('#sGame'); playSong('lobby');
+  $('#gReady').classList.remove('hidden'); $('#gAct').classList.add('hidden');
+  renderGame();
+}
+function go(){
+  sfx.start(); nextQ(); S.running = true; S.endAt = performance.now() + S.left*1000;
+  $('#gReady').classList.add('hidden'); $('#gAct').classList.remove('hidden');
+  playSong('round'); renderGame(); runClock();
+}
+function runClock(){
+  clearInterval(clockT);
+  clockT = setInterval(()=>{
+    if (!S || !S.running || S.paused) return;
+    S.left = (S.endAt - performance.now())/1000;
+    const sec = Math.ceil(S.left);
+    if (sec<=10 && sec>0 && sec!==S.lastTick){ S.lastTick=sec; sfx.tick(); }
+    music.speed = S.left<=30 ? 1.25 : 1;
+    if (S.left<=0){ S.left=0; S.running=false; clearInterval(clockT); stopSong(); sfx.buzz(); setTimeout(endRound, 1200); }
+    drawClock();
+  }, 100);
+}
+function drawClock(){
+  $('#gClock').textContent = fmt(S.left);
+  $('#gClock').classList.toggle('hot', S.running && S.left<=10);
+  $('#gBar').style.width = (100*S.left/S.durs[S.round]) + '%';
+}
+function renderGame(){
+  const act = active(), cur = act[S.turn % act.length];
+  $('#gRound').textContent = `Ronda ${S.round+1} de ${S.durs.length+1}`;
+  $('#gSub').textContent = `Quedan ${act.length} jugadores · ${fmt(S.durs[S.round])} de ronda`;
+  drawClock();
+  $('#gTurn').innerHTML = S.running ? `Le toca a <b>${esc(cur.name)}</b>` : `Primero responde <b>${esc(cur.name)}</b>`;
+  const own = S.mode==='own';
+  if (!S.running || !S.q){
+    $('#gCat').textContent = 'Listos'; $('#gQ').textContent = 'Cuando el presentador diga, arranca el reloj.';
+    $('#gA').textContent = own ? 'Ustedes hacen las preguntas.' : 'Las preguntas salen aquí.'; $('#gA').className='ans';
+  } else if (own){
+    $('#gCat').textContent = 'Pregunta de la casa'; $('#gQ').textContent = `Pregunta para ${cur.name}`;
+    $('#gA').textContent = '¿Responde bien o no?'; $('#gA').className='ans';
+  } else {
+    $('#gCat').textContent = S.q[0]; $('#gQ').textContent = S.q[1];
+    $('#gA').innerHTML = S.revealed ? `Respuesta: <em>${esc(S.q[2])}</em>` : 'Respuesta: ● ● ●';
+    $('#gA').className = 'ans' + (S.revealed?' show':'');
+  }
+  $('#bShow').classList.toggle('hidden', own); $('#bSkip').classList.toggle('hidden', own);
+  $('#gPlayers').innerHTML = S.players.map(p=>`<div class="pl ${p.out?'out':''} ${S.running&&p===cur?'now':''}">
+    <div class="n"><h3>${esc(p.name)}</h3><span>${p.out?'Eliminado':'Total '+p.total}</span></div>
+    <div class="ticks">${'<i class="y">✓</i>'.repeat(p.ok)}${'<i class="x">✗</i>'.repeat(p.no)}</div></div>`).join('');
+}
+function answer(ok){
+  if (!S || !S.running || S.paused || S.lock) return;
+  const act = active(), cur = act[S.turn % act.length];
+  if (ok){ cur.ok++; cur.total++; sfx.ok(); } else { cur.no++; sfx.no(); }
+  if (!ok && S.mode==='bank' && !S.revealed){ S.revealed = true; S.lock = true; renderGame(); setTimeout(()=>{ S.lock = false; if(S.running){ S.turn++; nextQ(); renderGame(); }}, 1600); return; }
+  S.turn++; nextQ(); renderGame();
+}
+function endRound(){
+  const act = active();
+  const rank = [...act].sort((a,b)=> b.ok-a.ok || a.no-b.no || b.total-a.total);
+  const weak = rank[rank.length-1], max = Math.max(1, ...act.map(p=>p.ok));
+  show('#sEnd'); playSong('lobby');
+  $('#eTitle').textContent = '¡Se acabó el tiempo!';
+  $('#eSub').innerHTML = `Mejor de la ronda: <b>${esc(rank[0].name)}</b> · Peor según los números: <b>${esc(weak.name)}</b>`;
+  const final = act.length<=2;
+  $('#eVoteT').textContent = final ? 'Quedan dos. Quien tenga más puntos en total empieza el duelo.' : 'Voten. ¿Quién se va?';
+  $('#eRows').innerHTML = rank.map(p=>`<div class="row ${p===weak?'weak':''}"><span>${esc(p.name)}</span><div class="track"><i style="width:${100*p.ok/max}%"></i></div><span>${p.ok} ✓ · ${p.no} ✗</span></div>`).join('');
+  $('#eVote').innerHTML = final ? '<button class="sug" data-duel="1">¡Al duelo final!</button>' : act.map(p=>`<button data-i="${S.players.indexOf(p)}" class="${p===weak?'sug':''}">${esc(p.name)}</button>`).join('');
+}
+$('#eVote').onclick = e => { if (e.target.dataset.duel){ S.round++; startDuel(); return; } const i = e.target.dataset.i; if (i==null) return; eliminate(S.players[+i]); };
+const BYE = ['Chau, chau, chaucito.','Andá a comerte una salteña para consolarte.','El Ekeko no te trajo suerte hoy.','Ni el Illimani te salvaba.','Te vas más rápido que el teleférico.','Ya habrá revancha en carnaval.'];
+function eliminate(p){
+  p.out = true; stopSong(); sfx.sad();
+  overlay('¡Ya fuiste!', p.name, BYE[Math.random()*BYE.length|0], 'Seguir', ()=>{
+    S.round++;
+    if (active().length<2 || S.round>=S.durs.length) startDuel(); else startRound();
+  });
+}
+function overlay(t,w,p,b,cb){
+  $('#ovT').textContent=t; $('#ovW').textContent=w; $('#ovP').textContent=p; $('#ovB').textContent=b;
+  $('#ov').classList.remove('hidden'); $('#ovB').focus();
+  $('#ovB').onclick = ()=>{ $('#ov').classList.add('hidden'); cb&&cb(); };
+}
+
+/* ---------------- DUELO ---------------- */
+function startDuel(){
+  const act = active();
+  if (act.length===1) return winner(act[0]);
+  // si quedan más de 2 (por configuración), pasan los 2 con más puntos
+  const two = [...act].sort((a,b)=>b.total-a.total).slice(0,2);
+  act.forEach(p=>{ if(!two.includes(p)) p.out=true; });
+  S.duel = {p: two.sort((a,b)=>b.total-a.total), turn:0, over:false};
+  two.forEach(p=>p.d=[]);
+  show('#sDuel'); playSong('duel'); nextQ(); renderDuel();
+}
+function renderDuel(){
+  const D = S.duel, cur = D.p[D.turn%2], sd = D.p[0].d.length>=5 && D.p[1].d.length>=5;
+  $('#dTitle').textContent = sd ? '¡Muerte súbita!' : `Ronda ${S.round+1}: duelo final`;
+  $('#dSub').innerHTML = `Le toca a <b>${esc(cur.name)}</b>`;
+  const own = S.mode==='own';
+  const q = own ? `<div class="qtext">Pregunta para ${esc(cur.name)}</div>` :
+    `<span class="chip">${esc(S.q[0])}</span><div class="qtext">${esc(S.q[1])}</div><div class="ans ${S.revealed?'show':''}">${S.revealed?'Respuesta: <em>'+esc(S.q[2])+'</em>':'Respuesta: ● ● ●'}</div>`;
+  $('#dBoard').innerHTML = D.p.map(p=>{
+    const n = Math.max(5, p.d.length);
+    return `<div class="pl ${p===cur&&!D.over?'now':''}"><div class="n" style="justify-content:center"><h3>${esc(p.name)}</h3></div>
+    <div class="dots">${Array.from({length:n},(_,i)=>p.d[i]==null?'<i></i>':p.d[i]?'<i class="y">✓</i>':'<i class="x">✗</i>').join('')}</div></div>`}).join('') +
+    `<div style="grid-column:1/-1;text-align:start"><div class="qcard">${q}</div>
+     <div class="actions"><button class="ok" id="dOk">✓ Correcto</button><button class="no" id="dNo">✗ Incorrecto</button>${own?'':'<button class="ghost" id="dShow">Ver respuesta</button><button class="ghost" id="dSkip">Otra pregunta</button>'}</div></div>`;
+  $('#dOk').onclick = ()=>duelAnswer(true); $('#dNo').onclick = ()=>duelAnswer(false);
+  if (!own){ $('#dShow').onclick = reveal; $('#dSkip').onclick = skip; }
+}
+function duelAnswer(ok){
+  const D = S.duel; if (!D || D.over || S.lock) return;
+  const cur = D.p[D.turn%2]; cur.d.push(ok); if (ok){cur.total++; sfx.ok();} else sfx.no();
+  D.turn++;
+  const [a,b] = D.p, sa = a.d.filter(Boolean).length, sb = b.d.filter(Boolean).length;
+  let w = null;
+  if (a.d.length<=5 && b.d.length<=5){
+    const ra = 5-a.d.length, rb = 5-b.d.length;
+    if (sa > sb+rb) w=a; else if (sb > sa+ra) w=b;
+  }
+  if (!w && a.d.length===b.d.length && a.d.length>=5 && sa!==sb) w = sa>sb?a:b;
+  const go = () => { if (w){ D.over=true; renderDuel(); setTimeout(()=>winner(w), 700); } else { nextQ(); renderDuel(); } };
+  if (!ok && S.mode==='bank' && !S.revealed){ S.revealed=true; S.lock=true; renderDuel(); setTimeout(()=>{ S.lock=false; go(); }, 1500); } else go();
+}
+function winner(p){
+  stopSong(); sfx.win(); confetti();
+  overlay('¡Ganó!', p.name, 'La persona más fuerte de la noche. Que invite las salteñas.', 'Jugar otra vez', ()=>{ S=null; show('#sSetup'); playSong('lobby'); renderSetup(); });
+}
+
+/* ---------------- CONTROLES ---------------- */
+function reveal(){ if (!S || !S.q || S.mode==='own') return; S.revealed = !S.revealed; S.duel && !S.duel.over && !$('#sDuel').classList.contains('hidden') ? renderDuel() : renderGame(); }
+function skip(){ if (!S || !S.q) return; nextQ(); S.duel && !$('#sDuel').classList.contains('hidden') ? renderDuel() : renderGame(); }
+function pause(){
+  if (!S || !S.running) return;
+  S.paused = !S.paused;
+  if (S.paused){ S.left = (S.endAt-performance.now())/1000; stopSong(); $('#bPause').textContent='Seguir'; $('#gQ').dataset.q=$('#gQ').textContent; $('#gQ').textContent='Pausa'; }
+  else { S.endAt = performance.now()+S.left*1000; playSong('round'); $('#bPause').textContent='Pausa'; renderGame(); }
+}
+$('#bStart').onclick = newGame;
+$('#bGo').onclick = go;
+$('#bOk').onclick = ()=>answer(true);
+$('#bNo').onclick = ()=>answer(false);
+$('#bShow').onclick = reveal;
+$('#bSkip').onclick = skip;
+$('#bPause').onclick = pause;
+$('#bMusic').onclick = ()=>{ initAudio(); setMusic(!musicOn); if (!music.timer) playSong(S?'round':'lobby'); };
+$('#bFull').onclick = ()=>{ try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} };
+$('#bHome').onclick = ()=>overlay('¿Reiniciar?', '', 'Se pierde la partida actual.', 'Sí, volver al inicio', ()=>{ clearInterval(clockT); S=null; show('#sSetup'); playSong('lobby'); renderSetup(); });
+document.addEventListener('keydown', e=>{
+  if (e.target.matches('input,textarea')) return;
+  const k = e.key.toLowerCase(), duel = !$('#sDuel').classList.contains('hidden');
+  if (k==='c') duel ? duelAnswer(true) : answer(true);
+  else if (k==='x') duel ? duelAnswer(false) : answer(false);
+  else if (k===' '){ e.preventDefault(); if (!$('#sGame').classList.contains('hidden') && !$('#gReady').classList.contains('hidden') && $('#ov').classList.contains('hidden')) go(); else reveal(); }
+  else if (k==='o') skip();
+  else if (k==='p') pause();
+  else if (k==='m') $('#bMusic').click();
+  else if (k==='f') $('#bFull').click();
+});
+document.addEventListener('pointerdown', ()=>{ if(!AC){ initAudio(); if(musicOn && !S) playSong('lobby'); } }, {once:true});
+
+/* confeti */
+function confetti(){
+  const c = $('#conf'), x = c.getContext('2d'); c.classList.remove('hidden');
+  c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#e8392c','#ffd21f','#0f9a4f','#fff8e6'];
+  const ps = Array.from({length:180},()=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:2+Math.random()*4,s:6+Math.random()*8,r:Math.random()*6,c:cols[Math.random()*4|0]}));
+  const t0 = performance.now();
+  (function f(t){
+    x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.y+=p.v;p.x+=Math.sin((t/300)+p.r)*1.5;p.r+=.05;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});
+    if (t-t0<6000) requestAnimationFrame(f); else c.classList.add('hidden');
+  })(t0);
+}
+
+setMusic(musicOn);
+renderSetup();
+}
+</script>
+</body>
+</html>

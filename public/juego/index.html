@@ -156,6 +156,9 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
       <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Bolivia (historia, jerga, comida, fiestas, fútbol), picantes, de trampa y cultura general.</span></span></label>
       <label class="opt"><input type="radio" name="mode" value="own"><span><b>Las hacemos nosotros</b><br><span class="small">La pantalla solo muestra a quién le toca y el marcador.</span></span></label>
       <label class="opt"><input type="checkbox" id="iDrink" checked><span><b>Modo previa: el que responde mal, toma</b><br><span class="small">Cada respuesta incorrecta muestra quién tiene que tomar un trago y lleva la cuenta. Tomen con medida.</span></span></label>
+      <h2 style="margin-top:16px">Nivel</h2>
+      <label class="opt"><input type="radio" name="lvl" value="hot" checked><span><b>Picante fuerte</b><br><span class="small">80% picosas: doble sentido, jerga de farra y «verdad o trago». El resto, cultura general y Bolivia.</span></span></label>
+      <label class="opt"><input type="radio" name="lvl" value="mix"><span><b>Normal</b><br><span class="small">Todas las preguntas mezcladas.</span></span></label>
       <label class="small" for="iCustom">Preguntas propias (opcional), una por línea: pregunta | respuesta</label>
       <textarea id="iCustom" rows="3" placeholder="¿Quién se comió la última salteña? | Dani"></textarea>
     </div>
@@ -343,6 +346,67 @@ const QUESTIONS = [
 ["Picante","¿Qué hacen los bolivianos con cerveza cuando estrenan casa o auto?","Lo ch'allan: le echan cerveza para la buena suerte"],
 ["Picante","¿Qué es un «trufi»?","Un auto o minibús que hace ruta fija como transporte público"],
 ["Picante","¿Qué es «farrear»?","Irse de fiesta"],
+["Doble sentido","Adivinanza: se mete en la boca, sube y baja, y deja espuma blanca. ¿Qué es?","El cepillo de dientes, cochin@"],
+["Doble sentido","Adivinanza: peludito por fuera, jugoso por dentro. ¿Qué es?","El kiwi (o el durazno)"],
+["Doble sentido","Adivinanza: peludo por fuera, blanco por dentro y con lechita. ¿Qué es?","El coco"],
+["Doble sentido","Adivinanza: entra duro y sale blandito y mojado. ¿Qué es?","El chicle"],
+["Doble sentido","Adivinanza: entra seca, sale mojada, y mientras más rato se queda, más fuerte se pone. ¿Qué es?","La bolsita de té"],
+["Doble sentido","Adivinanza: mientras más le sacas, más grande se hace. ¿Qué es?","El hueco"],
+["Doble sentido","Adivinanza: lo tienes entre las piernas, lo aprietas y ruge. ¿Qué es?","La moto"],
+["Doble sentido","Adivinanza: me lo meto a la boca, lo chupo y cuando se acaba lo boto. ¿Qué es?","El caramelo (o el chupete)"],
+["Doble sentido","Adivinanza: en la cama te espera, te calienta y te abraza toda la noche. ¿Qué es?","La frazada"],
+["Doble sentido","Adivinanza: lo agarras con la mano, lo sacudes y sale lo blanco. ¿Qué es?","El salero"],
+["Doble sentido","Adivinanza: tiene cabeza, es duro y lo metes hasta el fondo. ¿Qué es?","El clavo"],
+["Doble sentido","Adivinanza: se pone tieso cuando hace frío y se ablanda con el calor. ¿Qué es?","La mantequilla"],
+["Doble sentido","Adivinanza: largo, duro y lo meten en el hueco para que la casa quede contenta. ¿Qué es?","La llave"],
+["Doble sentido","Adivinanza: está bien paradote, lleno de bolas, y en diciembre todos lo quieren tocar. ¿Qué es?","El árbol de Navidad"],
+["Picante fuerte","¿Qué significa «tirar los perros»?","Coquetear, intentar conquistar a alguien"],
+["Picante fuerte","¿Qué es un «chape»?","Una sesión de besos"],
+["Picante fuerte","En Bolivia, ¿qué es un «cachudo»?","Alguien a quien le pusieron los cuernos"],
+["Picante fuerte","¿Qué es «poner los cuernos»?","Ser infiel"],
+["Picante fuerte","¿Qué es «ghostear» a alguien?","Desaparecer y dejar de contestarle los mensajes"],
+["Picante fuerte","¿Qué es estar en la «friendzone»?","Que la persona que te gusta solo te vea como amig@"],
+["Picante fuerte","¿Qué es un «sugar daddy»?","Un señor mayor que mantiene a alguien joven a cambio de compañía"],
+["Picante fuerte","¿Cómo se llama la ciencia que estudia el beso?","Filematología"],
+["Picante fuerte","¿Qué hormona se libera con besos y abrazos, la llamada «hormona del amor»?","La oxitocina"],
+["Picante fuerte","¿Qué marisco tiene fama de afrodisíaco?","La ostra"],
+["Picante fuerte","¿De qué país es el Kama Sutra?","De la India"],
+["Picante fuerte","¿En qué ciudad nació Casanova, el seductor más famoso de la historia?","Venecia"],
+["Picante fuerte","¿Cómo se llama la diosa griega del amor y el deseo?","Afrodita"],
+["Picante fuerte","¿Qué dios romano del amor anda flechando gente?","Cupido"],
+["Picante fuerte","En Bolivia, ¿qué día se celebra el Día de la Primavera, del Estudiante y del Amor?","El 21 de septiembre"],
+["Picante fuerte","¿Cómo se dice «beso» en quechua?","Much'a"],
+["Picante fuerte","¿Qué es un «fondo blanco»?","Tomarse todo el vaso de un solo trago"],
+["Picante fuerte","¿Qué es «la previa»?","Tomar en casa antes de salir de fiesta"],
+["Picante fuerte","¿Qué es el «after»?","La fiesta que sigue cuando ya cerró la fiesta"],
+["Picante fuerte","¿De qué planta se hace el tequila?","Del agave azul"],
+["Picante fuerte","¿Cuál es el trago nacional de Bolivia?","El singani"],
+["Picante fuerte","¿Qué es el «amor platónico»?","Un amor idealizado que nunca se concreta"],
+["Picante fuerte","¿Qué es «stalkear» a tu ex?","Espiar sus redes sociales"],
+["Picante fuerte","¿Qué es un «crush»?","La persona que te gusta"],
+["Picante fuerte","¿Qué es un «match»?","Cuando dos personas se dan like en una app de citas"],
+["Picante fuerte","¿Qué es un «amigo con derechos»?","Un amigo con el que también hay besos (y más), sin ser pareja"],
+["Picante fuerte","¿Qué es un «chupe» en una fiesta?","Una borrachera / la ronda de tragos"],
+["Verdad o trago","¿Quién fue tu primer beso?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿A quién de esta mesa le darías un beso?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Cuál es la peor borrachera que te acuerdas?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿A quién le escribiste borrach@ y después te arrepentiste?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Cuál fue tu peor cita?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Alguna vez te pusieron los cuernos?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Alguna vez pusiste los cuernos?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Quién de esta mesa es más coquet@?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Cuál es la mentira más grande que les dijiste a tus papás?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","Lee en voz alta el último mensaje que mandaste.","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Con cuál de tus ex volverías?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Qué es lo más vergonzoso que hiciste en una fiesta?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Cuántos ex tienes?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Quién es tu crush famoso?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Stalkeaste a tu ex esta semana?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Quién de esta mesa crees que tiene más pinta de cachud@?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","¿Qué es lo más loco que hiciste por amor?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","Imita a alguien de la mesa hasta que adivinen quién es.","Si no adivinan en 20 segundos, ¡toma!"],
+["Verdad o trago","¿Cuál es tu peor hábito que nadie sabe?","Si no responde (o miente), ¡toma!"],
+["Verdad o trago","Di algo que te guste de cada persona de la mesa, en 15 segundos.","Si no lo logra, ¡toma!"],
 // De trampa
 ["Trampa","¿Cuántos meses tienen 28 días?","Todos"],
 ["Trampa","Un avión se cae justo en la frontera entre Bolivia y Perú. ¿Dónde entierran a los sobrevivientes?","En ningún lado: a los sobrevivientes no se los entierra"],
@@ -543,15 +607,22 @@ function newGame(){
     mode: document.querySelector('input[name=mode]:checked').value, drink: $('#iDrink').checked,
     players: ps.map(n=>({name:n,total:0,ok:0,no:0,tr:0,out:false,d:[]})),
     durs: durations(ps.length), round: 0, turn: 0,
-    pool: shuffle([...custom, ...QUESTIONS]), custom, q: null, revealed:false,
+    hot: document.querySelector('input[name=lvl]:checked').value==='hot', pool: [], poolH: [], custom, q: null, revealed:false,
     left: 0, endAt: 0, running:false, paused:false, lastTick: null
   };
   startRound();
 }
 const active = () => S.players.filter(p=>!p.out);
+const HOT = ['Picante','Picante fuerte','Doble sentido','Verdad o trago'];
 function nextQ(){
-  if (!S.pool.length) S.pool = shuffle([...S.custom, ...QUESTIONS]);
-  S.q = S.pool.pop(); S.revealed = false;
+  if (S.hot && Math.random() < .8){
+    if (!S.poolH.length) S.poolH = shuffle(QUESTIONS.filter(q=>HOT.includes(q[0])));
+    S.q = S.poolH.pop();
+  } else {
+    if (!S.pool.length) S.pool = shuffle([...S.custom, ...QUESTIONS.filter(q=>!S.hot || !HOT.includes(q[0]))]);
+    S.q = S.pool.pop();
+  }
+  S.revealed = false;
 }
 function startRound(){
   S.players.forEach(p=>{p.ok=0;p.no=0;});

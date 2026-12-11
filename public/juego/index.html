@@ -102,6 +102,8 @@ label.opt input{width:22px;height:22px;margin-top:3px;flex:none}
 .ov .who{font-family:"Lilita One";font-size:clamp(40px,7vw,96px);color:#fff}
 .ov p{font-size:clamp(20px,2.4vw,30px);font-weight:800;margin:10px 0 24px}
 @keyframes drop{from{transform:translateY(-60px) scale(.5);opacity:0}}
+.toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:25;font-family:"Lilita One";font-size:clamp(34px,5vw,72px);padding:12px 34px;border-radius:22px;pointer-events:none;text-align:center;max-width:92vw;animation:drop .4s cubic-bezier(.3,1.6,.5,1);box-shadow:0 8px 0 #3d0508}
+.toast.g{background:var(--grn);color:#fff}.toast.r{background:var(--red);color:#fff}
 canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
 @media (max-width:860px){.hero,.game{grid-template-columns:minmax(0,1fr)}.duel{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -150,7 +152,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
       <label class="small" for="iDur">Primera ronda (minutos) y cuánto baja cada ronda (segundos)</label>
       <div class="prow" style="margin-top:6px"><input id="iDur" type="number" min="1" max="10" step="0.5" value="4"><input id="iDec" type="number" min="0" max="120" step="10" value="30"></div>
       <h2 style="margin-top:16px">Preguntas</h2>
-      <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Bolivia (historia, geografía, comida, fútbol, fiestas) y cultura general.</span></span></label>
+      <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Bolivia (historia, jerga, comida, fiestas, fútbol), picantes, de trampa y cultura general.</span></span></label>
       <label class="opt"><input type="radio" name="mode" value="own"><span><b>Las hacemos nosotros</b><br><span class="small">La pantalla solo muestra a quién le toca y el marcador.</span></span></label>
       <label class="small" for="iCustom">Preguntas propias (opcional), una por línea: pregunta | respuesta</label>
       <textarea id="iCustom" rows="3" placeholder="¿Quién se comió la última salteña? | Dani"></textarea>
@@ -204,6 +206,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
 </main>
 
 <div class="ov hidden" id="ov"><div><h2 id="ovT"></h2><div class="who" id="ovW"></div><p id="ovP"></p><button class="go" id="ovB">Seguir</button></div></div>
+<div class="toast hidden" id="toast" role="status"></div>
 <canvas id="conf" class="hidden"></canvas>
 
 <script>
@@ -311,9 +314,56 @@ const QUESTIONS = [
 ["Fútbol","¿A qué club le dicen «El Tigre»?","The Strongest"],
 ["Fútbol","¿Cómo se llama el estadio de La Paz, a unos 3.600 metros de altura?","Hernando Siles"],
 ["Actualidad","¿Cómo se llama la red de teleféricos de La Paz y El Alto?","Mi Teleférico"],
+// Picantes y chistosas
+["Picante","En Bolivia, ¿qué significa «chapar»?","Besar (darse un beso apasionado)"],
+["Picante","Si alguien te pregunta «¿atracas?», ¿qué te está preguntando?","Si te animas / si aceptas"],
+["Picante","¿Qué es el «chaki»?","La resaca del día después de farrear"],
+["Picante","En Bolivia, ¿qué es «chupar»?","Tomar alcohol"],
+["Picante","¿Qué se toma en un «chuflay»?","Singani con ginger ale o soda"],
+["Picante","¿Qué lleva un «yungueñito»?","Singani con jugo de naranja"],
+["Picante","¿Qué cerveza se llama igual que la gente de La Paz?","La Paceña"],
+["Picante","En una fiesta folklórica, ¿quién es el «preste» o «pasante»?","El que organiza… y paga la fiesta"],
+["Picante","En la feria de Alasitas, ¿qué miniatura compras si quieres casarte este año?","Un certificado de matrimonio en miniatura (y que lo bendigan)"],
+["Picante","Si estás soltero o soltera, ¿a qué diosito de Alasitas le pides pareja?","Al Ekeko"],
+["Picante","En Santa Cruz, si un camba dice «mi pelada», ¿de quién habla?","De su novia (o de una chica)"],
+["Picante","¿Qué es un «jailón» o una «jailona»?","Alguien de plata, o que se cree de clase alta"],
+["Picante","¿Qué es la «hora boliviana»?","Llegar tarde a todo, y que sea normal"],
+["Picante","Si un boliviano te dice «ya, ahorita», ¿cuándo lo va a hacer?","Quién sabe… pero no ahorita"],
+["Picante","¿Qué es la «yapa»?","El extra gratis que pides al comprar: «¿y mi yapita, caserita?»"],
+["Picante","¿Qué es un «pasanaku»?","Un ahorro en grupo: todos ponen plata y cada mes le toca a uno"],
+["Picante","¿Qué es ser «k'encha»?","Traer mala suerte, ser salado"],
+["Picante","Si una comida está «k'aima», ¿cómo está?","Sin sabor, desabrida"],
+["Picante","En aymara, ¿qué es una «imilla»?","Una chica o muchacha"],
+["Picante","En aymara, ¿qué es un «llokalla»?","Un chico o muchacho"],
+["Picante","¿Qué es una «wawa»?","Un bebé"],
+["Picante","¿Cuál es el peor pecado al comer una salteña?","Chorrearse el jugo (y pedir cuchara, según quién)"],
+["Picante","En carnaval, ¿qué te tiran en la calle aunque no quieras?","Bombas de agua y espuma"],
+["Picante","¿Qué hacen los bolivianos con cerveza cuando estrenan casa o auto?","Lo ch'allan: le echan cerveza para la buena suerte"],
+["Picante","¿Qué es un «trufi»?","Un auto o minibús que hace ruta fija como transporte público"],
+["Picante","¿Qué es «farrear»?","Irse de fiesta"],
+// De trampa
+["Trampa","¿Cuántos meses tienen 28 días?","Todos"],
+["Trampa","Un avión se cae justo en la frontera entre Bolivia y Perú. ¿Dónde entierran a los sobrevivientes?","En ningún lado: a los sobrevivientes no se los entierra"],
+["Trampa","¿Qué pesa más: un kilo de chuño o un kilo de plumas?","Lo mismo, un kilo"],
+["Trampa","Vas en una carrera y pasas al que va segundo. ¿En qué puesto quedas?","Segundo"],
+["Trampa","¿Cuántos animales de cada especie llevó Moisés en el arca?","Ninguno: fue Noé"],
+["Trampa","El papá de María tiene cinco hijas: Lala, Lele, Lili y Lolo. ¿Cómo se llama la quinta?","María"],
+["Trampa","Un gallo pone un huevo en el techo de una casa. ¿Hacia qué lado cae?","Hacia ningún lado: los gallos no ponen huevos"],
+["Trampa","¿Qué se moja mientras seca?","La toalla"],
+["Trampa","¿Cuántas veces puedes restarle 10 a 100?","Una sola: después ya le restas a 90"],
+["Trampa","¿Qué tiene cuello pero no tiene cabeza?","La botella (o la camisa)"],
+["Trampa","Si un trufi eléctrico va hacia El Alto, ¿hacia dónde va el humo?","No tiene humo: es eléctrico"],
+["Trampa","Rápido: ¿de qué color era el caballo blanco de Bolívar?","Blanco"],
+// Bolivia difícil
+["Difícil","¿Quién fundó la ciudad de La Paz en 1548?","Alonso de Mendoza"],
+["Difícil","¿Cuál es la ciudad más poblada de Bolivia?","Santa Cruz de la Sierra"],
+["Difícil","¿Qué otro país de Sudamérica, además de Bolivia, no tiene mar?","Paraguay"],
+["Difícil","¿Qué moneda tenía Bolivia antes del boliviano de 1987?","El peso boliviano"],
+["Difícil","¿Qué tratado de 1904 fijó la frontera con Chile después de la Guerra del Pacífico?","El Tratado de Paz y Amistad de 1904"],
+["Difícil","¿Qué profesor boliviano de matemáticas en Estados Unidos inspiró la película «Con ganas de triunfar»?","Jaime Escalante"],
+["Difícil","¿Dónde fue asesinado Antonio José de Sucre en 1830?","En Berruecos, Colombia"],
 // Cultura general
 ["General","¿Cuál es el planeta más grande del sistema solar?","Júpiter"],
-["General","¿Cuántos lados tiene un hexágono?","6"],
 ["General","¿Quién pintó la Mona Lisa?","Leonardo da Vinci"],
 ["General","¿Cuál es el océano más grande?","El Pacífico"],
 ["General","¿Cuál es el río más caudaloso del mundo?","El Amazonas"],
@@ -325,10 +375,6 @@ const QUESTIONS = [
 ["General","¿Cuántos minutos tiene un día?","1.440"],
 ["General","¿Quién escribió «Cien años de soledad»?","Gabriel García Márquez"],
 ["General","¿Cuál es el animal terrestre más rápido?","El guepardo"],
-["General","¿Cuánto es 7 × 8?","56"],
-["General","¿Cuántos jugadores tiene un equipo de fútbol en la cancha?","11"],
-["General","¿Qué gas necesitamos respirar para vivir?","El oxígeno"],
-["General","¿Cuántos continentes hay?","5 (o 6/7 según cómo se cuenten)"],
 ["General","¿Cuál es el país más grande del mundo?","Rusia"]
 ];
 
@@ -511,10 +557,19 @@ function renderGame(){
     <div class="n"><h3>${esc(p.name)}</h3><span>${p.out?'Eliminado':'Total '+p.total}</span></div>
     <div class="ticks">${'<i class="y">✓</i>'.repeat(p.ok)}${'<i class="x">✗</i>'.repeat(p.no)}</div></div>`).join('');
 }
+const YES = ['¡Jallalla!','¡Eso, caserit@!','¡Más rápido que el trufi!','¡Cerebrito!','¡Que te challen!','¡Te pasaste de vivo!','¡Así se responde!','¡Wawa genio!'];
+const NOPE = ['¡Ni el Ekeko te salva!','Eso dolió más que un chaki de lunes','¿Tu bachillerato lo compraste en Alasitas?','¡Qué k’encha!','Andá estudiá, pues','Pucha… ni cerca','¡Más perdid@ que trufi sin ruta!','¿Y la yapa de neuronas?','Hasta la wawa sabía'];
+let toastT = null;
+function toast(ok){
+  const t = $('#toast'), L = ok ? YES : NOPE;
+  t.textContent = L[Math.random()*L.length|0]; t.className = 'toast ' + (ok?'g':'r');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.add('hidden'), 1300);
+}
 function answer(ok){
   if (!S || !S.running || S.paused || S.lock) return;
   const act = active(), cur = act[S.turn % act.length];
   if (ok){ cur.ok++; cur.total++; sfx.ok(); } else { cur.no++; sfx.no(); }
+  toast(ok);
   if (!ok && S.mode==='bank' && !S.revealed){ S.revealed = true; S.lock = true; renderGame(); setTimeout(()=>{ S.lock = false; if(S.running){ S.turn++; nextQ(); renderGame(); }}, 1600); return; }
   S.turn++; nextQ(); renderGame();
 }
@@ -531,7 +586,7 @@ function endRound(){
   $('#eVote').innerHTML = final ? '<button class="sug" data-duel="1">¡Al duelo final!</button>' : act.map(p=>`<button data-i="${S.players.indexOf(p)}" class="${p===weak?'sug':''}">${esc(p.name)}</button>`).join('');
 }
 $('#eVote').onclick = e => { if (e.target.dataset.duel){ S.round++; startDuel(); return; } const i = e.target.dataset.i; if (i==null) return; eliminate(S.players[+i]); };
-const BYE = ['Chau, chau, chaucito.','Andá a comerte una salteña para consolarte.','El Ekeko no te trajo suerte hoy.','Ni el Illimani te salvaba.','Te vas más rápido que el teleférico.','Ya habrá revancha en carnaval.'];
+const BYE = ['Andá a llorar al Illimani.','Que el Ekeko te consuele.','Te vas más k’aima que sopa sin sal.','Tranqui: el chaki se pasa, la vergüenza no.','Anda pidiendo yapa de cerebro.','Chau, chau, chaucito.','Andá a comerte una salteña para consolarte.','El Ekeko no te trajo suerte hoy.','Ni el Illimani te salvaba.','Te vas más rápido que el teleférico.','Ya habrá revancha en carnaval.'];
 function eliminate(p){
   p.out = true; stopSong(); sfx.sad();
   overlay('¡Ya fuiste!', p.name, BYE[Math.random()*BYE.length|0], 'Seguir', ()=>{
@@ -574,7 +629,7 @@ function renderDuel(){
 }
 function duelAnswer(ok){
   const D = S.duel; if (!D || D.over || S.lock) return;
-  const cur = D.p[D.turn%2]; cur.d.push(ok); if (ok){cur.total++; sfx.ok();} else sfx.no();
+  const cur = D.p[D.turn%2]; cur.d.push(ok); if (ok){cur.total++; sfx.ok();} else sfx.no(); toast(ok);
   D.turn++;
   const [a,b] = D.p, sa = a.d.filter(Boolean).length, sb = b.d.filter(Boolean).length;
   let w = null;

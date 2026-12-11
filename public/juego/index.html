@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¡Ya fuiste! El quiz picante</title>
-<meta name="claude:search" content="Juego de preguntas por eliminación para jugar en grupo y mostrar en una TV: cada jugador responde por turnos contra el reloj, el presentador marca correcto o incorrecto, la plata sube en cadena, se guarda en el banco o se roba, y al final de cada ronda el grupo elimina a uno. Preguntas de cultura general, cuerpo humano, doble sentido y verdad o trago, con modo de tragos y música chiptune. Colores rojo y amarillo, letras grandes estilo programa de concurso.">
+<meta name="claude:search" content="Juego de preguntas por eliminación para jugar en grupo y mostrar en una TV: cada jugador responde por turnos contra el reloj, el presentador marca correcto o incorrecto, la plata sube en cadena, se guarda en el banco o se roba, y al final de cada ronda el grupo elimina a uno. Preguntas de cultura general, cuerpo humano, doble sentido y verdad o trago, con modo de tragos y beat de reguetón. Colores rojo y amarillo, letras grandes estilo programa de concurso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -169,6 +169,10 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
       <h2 style="margin-top:16px">Nivel</h2>
       <label class="opt"><input type="radio" name="lvl" value="hot" checked><span><b>Picante fuerte</b><br><span class="small">80% chistosas y calientes: capitales con chiste, sucias, tragos, cuerpo, doble sentido y verdad o trago. El resto, cultura general.</span></span></label>
       <label class="opt"><input type="radio" name="lvl" value="mix"><span><b>Normal</b><br><span class="small">Todas las preguntas mezcladas.</span></span></label>
+      <h2 style="margin-top:16px">Música</h2>
+      <p class="small" style="margin:0 0 8px">De fondo suena un beat de reguetón estilo 2000 hecho para el juego. Si quieren sus propias canciones, cárguenlas aquí desde el celular o la compu (MP3) y suenan en lista.</p>
+      <label class="opt" style="padding:0 0 8px"><input type="file" id="iSongs" accept="audio/*" multiple style="width:auto;background:transparent;color:var(--ink)"></label>
+      <p class="small" id="ownNow" style="margin:0 0 12px"></p>
       <label class="small" for="iCustom">Preguntas propias (opcional), una por línea: pregunta | respuesta</label>
       <textarea id="iCustom" rows="3" placeholder="¿Quién de la mesa ronca más fuerte? | Dani"></textarea>
     </div>
@@ -523,31 +527,51 @@ function hat(t, vol){
 function hatS(t){ const s=AC.createBufferSource(),g=AC.createGain(); s.buffer=noiseBuf; g.gain.setValueAtTime(.25,t); g.gain.exponentialRampToValueAtTime(.0001,t+.15); s.connect(g); g.connect(sfxGain); s.start(t); s.stop(t+.16); }
 const CH = {C:['C3','C4','E4','G4'],F:['F2','F3','A3','C4'],G:['G2','G3','B3','D4'],Am:['A2','A3','C4','E4'],Dm:['D3','D4','F4','A4'],E:['E2','E3','G#3','B3']};
 // Melodías originales: 8 corcheas por compás, 4 compases
+// Beat original estilo reguetón 2000 (ritmo dembow), 16 semicorcheas por compás
 const SONGS = {
-  lobby:{bpm:116, chords:['C','F','G','C'], mel:'E5 . G5 E5 C5 . D5 E5 F5 . A5 F5 D5 . E5 F5 G5 G5 E5 C5 D5 . G4 . C5 . E5 G5 C6 . . .'},
-  round:{bpm:146, chords:['C','Am','F','G'], mel:'C5 C5 G4 . A4 B4 C5 . E5 E5 D5 C5 A4 . C5 . F5 E5 D5 C5 A4 . F4 . D5 . B4 G4 D5 . G5 .'},
-  duel:{bpm:132, chords:['Am','Am','Dm','E'], mel:'A4 . C5 E5 A5 . G5 E5 F5 . D5 F5 A5 . G5 F5 E5 . B4 . E5 . G#5 . A5 . E5 C5 A4 . . .'}
+  lobby:{bpm:90, chords:['Am','F','C','G'], lead:false,
+    mel:''},
+  round:{bpm:96, chords:['Am','F','C','G'], lead:true,
+    mel:'A4 . . C5 . . E5 . D5 . C5 . . . . . A4 . . C5 . . F5 . E5 . D5 . C5 . . . G4 . . C5 . . E5 . G5 . E5 . D5 . C5 . B4 . . D5 . . G5 . F5 . E5 . D5 . . .'},
+  duel:{bpm:100, chords:['Am','Am','Dm','E'], lead:true,
+    mel:'E5 . . E5 . . A5 . G5 . E5 . . . . . E5 . . E5 . . C5 . B4 . A4 . . . . . D5 . . F5 . . A5 . G5 . F5 . E5 . D5 . E5 . . G#4 . . B4 . E5 . D5 . B4 . G#4 . . .'}
 };
+const ROOT = {Am:'A1',F:'F1',C:'C2',G:'G1',Dm:'D2',E:'E1'};
+function kick(t){ const o=AC.createOscillator(),g=AC.createGain(); o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(45,t+.12);
+  g.gain.setValueAtTime(.9,t); g.gain.exponentialRampToValueAtTime(.001,t+.3); o.connect(g); g.connect(musicGain); o.start(t); o.stop(t+.31); }
+function snare(t){ const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(); s.buffer=noiseBuf; f.type='bandpass'; f.frequency.value=2200; f.Q.value=.8;
+  g.gain.setValueAtTime(.5,t); g.gain.exponentialRampToValueAtTime(.001,t+.14); s.connect(f); f.connect(g); g.connect(musicGain); s.start(t); s.stop(t+.15);
+  tone(210,t,.08,'triangle',.25,musicGain); }
+function pad(n,t,d){ const o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain(); o.type='sawtooth'; o.frequency.value=freq(n); f.type='lowpass'; f.frequency.value=900;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.035,t+.15); g.gain.setValueAtTime(.035,t+d-.2); g.gain.linearRampToValueAtTime(0,t+d);
+  o.connect(f); f.connect(g); g.connect(musicGain); o.start(t); o.stop(t+d+.05); }
 const music = { song:null, step:0, next:0, timer:null, speed:1 };
+// Canciones propias del usuario
+const own = { list:[], i:0, el:new Audio(), on:false };
+own.el.volume = .55;
+own.el.onended = () => { if (!own.list.length) return; own.i = (own.i+1) % own.list.length; own.el.src = own.list[own.i].url; own.el.play().catch(()=>{}); showOwn(); };
+function showOwn(){ const e=$('#ownNow'); if(e) e.textContent = own.list.length ? `Sonando: ${own.list[own.i].name} (${own.i+1} de ${own.list.length})` : 'Sin canciones cargadas: suena el beat del juego.'; }
 function playSong(name){
   initAudio(); if (!AC) return;
+  if (own.on && own.list.length){ music.song = name; if (musicOn && own.el.paused) own.el.play().catch(()=>{}); return; }
   if (music.song === SONGS[name] && music.timer) return;
   stopSong(); music.song = SONGS[name]; music.step = 0; music.speed = 1; music.next = AC.currentTime + .05;
-  const mel = music.song.mel.split(' ');
+  const mel = music.song.mel ? music.song.mel.split(' ') : [];
   music.timer = setInterval(() => {
     while (music.next < AC.currentTime + .12){
-      const s = music.song, i = music.step % 32, t = music.next, e = 60/(s.bpm*music.speed)/2;
-      const ch = CH[s.chords[(i/8|0)%4]], b = i%8;
-      if (b===0) tone(freq(ch[0]), t, e*1.6, 'triangle', .55, musicGain);
-      if (b===4) tone(freq(ch[0])*1.5, t, e*1.6, 'triangle', .45, musicGain);
-      if (b===2||b===6) ch.slice(1).forEach(n => tone(freq(n), t, e*.6, 'square', .045, musicGain));
-      if (i%2) hat(t, .12);
-      if (mel[i] && mel[i] !== '.') tone(freq(mel[i]), t, e*.9, 'square', .12, musicGain);
+      const s = music.song, i = music.step % 64, t = music.next, e = 60/(s.bpm*music.speed)/4;
+      const c = s.chords[(i/16|0)%4], ch = CH[c], b = i%16;
+      if (b%4===0) kick(t);                               // bombo en negras
+      if (b===3||b===6||b===11||b===14) snare(t);         // el «tun-ta-tun-ta» del dembow
+      if (b%2===0) hat(t, b%4? .1 : .06);
+      if (b===0||b===3||b===8||b===11) tone(freq(ROOT[c])*2, t, e*2.5, 'sine', .5, musicGain);
+      if (b===0) ch.slice(1).forEach(n => pad(n, t, e*16));
+      if (s.lead && mel[i] && mel[i] !== '.'){ tone(freq(mel[i]), t, e*1.8, 'square', .07, musicGain); tone(freq(mel[i])*2, t, e*1.2, 'triangle', .04, musicGain); }
       music.step++; music.next += e;
     }
   }, 25);
 }
-function stopSong(){ clearInterval(music.timer); music.timer = null; music.song = null; }
+function stopSong(){ clearInterval(music.timer); music.timer = null; music.song = null; if (!own.el.paused) own.el.pause(); }
 const sfx = {
   ok(){ if(!AC)return; const t=AC.currentTime; ['C6','E6','G6','C7'].forEach((n,i)=>tone(freq(n),t+i*.07,.18,'square',.18,sfxGain)); },
   no(){ if(!AC)return; const t=AC.currentTime; tone(140,t,.25,'sawtooth',.3,sfxGain); tone(105,t+.22,.4,'sawtooth',.3,sfxGain); },
@@ -569,6 +593,7 @@ const sfx = {
 function setMusic(on){
   musicOn = on; store.set('yf_music', on); $('#bMusic').textContent = 'Música: ' + (on?'sí':'no');
   if (musicGain) musicGain.gain.value = on ? .5 : 0;
+  own.el.muted = !on;
 }
 
 /* ---------------- STATE ---------------- */
@@ -832,6 +857,13 @@ function pause(){
   else { S.endAt = performance.now()+S.left*1000; playSong('round'); $('#bPause').textContent='Pausa'; renderGame(); }
 }
 $('#bStart').onclick = newGame;
+$('#iSongs').onchange = e => {
+  own.list.forEach(t=>URL.revokeObjectURL(t.url));
+  own.list = [...e.target.files].map(f=>({name:f.name.replace(/\.[^.]+$/,''), url:URL.createObjectURL(f)}));
+  own.i = 0; own.on = own.list.length>0;
+  if (own.on){ clearInterval(music.timer); music.timer=null; own.el.src = own.list[0].url; if (musicOn) own.el.play().catch(()=>{}); }
+  showOwn();
+};
 $('#bGo').onclick = go;
 $('#bOk').onclick = ()=>answer(true);
 $('#bNo').onclick = ()=>answer(false);
@@ -873,6 +905,7 @@ function confetti(){
 }
 
 setMusic(musicOn);
+showOwn();
 renderSetup();
 }
 </script>

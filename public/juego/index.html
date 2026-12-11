@@ -163,11 +163,11 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
       <label class="small" for="iDur">Primera ronda (minutos) y cuánto baja cada ronda (segundos)</label>
       <div class="prow" style="margin-top:6px"><input id="iDur" type="number" min="1" max="10" step="0.5" value="4"><input id="iDec" type="number" min="0" max="120" step="10" value="30"></div>
       <h2 style="margin-top:16px">Preguntas</h2>
-      <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Cultura general, capitales, cosas sucias, tragos, cuerpo humano, doble sentido, de trampa y verdad o trago.</span></span></label>
+      <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Cultura general, sexo, capitales, cosas sucias, tragos, cuerpo humano, doble sentido, de trampa y verdad o trago.</span></span></label>
       <label class="opt"><input type="radio" name="mode" value="own"><span><b>Las hacemos nosotros</b><br><span class="small">La pantalla solo muestra a quién le toca y el marcador.</span></span></label>
       <label class="opt"><input type="checkbox" id="iDrink" checked><span><b>Modo previa: el que responde mal, toma</b><br><span class="small">Cada respuesta incorrecta muestra quién tiene que tomar un trago y lleva la cuenta. Tomen con medida.</span></span></label>
       <h2 style="margin-top:16px">Nivel</h2>
-      <label class="opt"><input type="radio" name="lvl" value="hot" checked><span><b>Picante fuerte</b><br><span class="small">80% chistosas y calientes: capitales con chiste, sucias, tragos, cuerpo, doble sentido y verdad o trago. El resto, cultura general.</span></span></label>
+      <label class="opt"><input type="radio" name="lvl" value="hot" checked><span><b>Picante fuerte</b><br><span class="small">80% chistosas y calientes: preguntas de sexo, capitales con chiste, sucias, tragos, cuerpo, doble sentido y verdad o trago. El resto, cultura general.</span></span></label>
       <label class="opt"><input type="radio" name="lvl" value="mix"><span><b>Normal</b><br><span class="small">Todas las preguntas mezcladas.</span></span></label>
       <h2 style="margin-top:16px">Música</h2>
       <p class="small" style="margin:0 0 8px">De fondo suena un beat de reguetón estilo 2000 hecho para el juego. Si quieren sus propias canciones, cárguenlas aquí desde el celular o la compu (MP3) y suenan en lista.</p>
@@ -487,7 +487,47 @@ const QUESTIONS = [
 ["Chistosas", "¿Cuál de estas es una baya: la frutilla o el plátano?", "El plátano"],
 ["Chistosas", "¿Los pingüinos pueden volar?", "No: nadan"],
 ["Chistosas", "¿Qué animal tiene las huellas digitales casi iguales a las humanas?", "El koala"],
-["Chistosas", "¿Cuántas patas tiene un ciempiés?", "Casi nunca 100: depende de la especie"]
+["Chistosas", "¿Cuántas patas tiene un ciempiés?", "Casi nunca 100: depende de la especie"],
+["Calientes", "Según un estudio, ¿cuántas calorías se queman más o menos en una relación sexual?", "Unas 100 calorías (como 3,6 por minuto). Menos que correr, pero más divertido"],
+["Calientes", "Según un estudio famoso, ¿cuánto dura en promedio el coito?", "Unos 5 minutos y medio. Sí, nomás eso"],
+["Calientes", "Según una encuesta mundial, ¿en qué país dicen tener relaciones más seguido?", "Grecia"],
+["Calientes", "¿Qué significa «libido»?", "El deseo sexual"],
+["Calientes", "¿A qué doctor le debe su nombre el famoso «punto G»?", "A Ernst Gräfenberg"],
+["Calientes", "¿Qué método anticonceptivo también protege de las infecciones de transmisión sexual?", "El condón"],
+["Calientes", "¿De qué material están hechos la mayoría de los condones?", "De látex"],
+["Calientes", "¿En qué año se aprobó la primera pastilla anticonceptiva en Estados Unidos?", "En 1960"],
+["Calientes", "¿Qué significa la sigla ITS?", "Infecciones de transmisión sexual"],
+["Calientes", "¿Por qué a una posición se le dice «69»?", "Porque los números parecen dos personas al revés, mal pensad@"],
+["Calientes", "¿Por qué la posición clásica se llama «del misionero»?", "Por los misioneros, que según la leyenda decían que era la «correcta»"],
+["Calientes", "En francés al orgasmo le dicen «la petite mort». ¿Qué significa?", "«La pequeña muerte»"],
+["Calientes", "¿De qué diosa viene la palabra «afrodisíaco»?", "De Afrodita, diosa griega del amor"],
+["Calientes", "¿Qué pareja de científicos estudió en los años 60 cómo reacciona el cuerpo en la intimidad?", "Masters y Johnson"],
+["Calientes", "¿Qué animales tienen fama de tener sexo por placer, como los humanos?", "Los bonobos (y los delfines)"],
+["Calientes", "¿Qué es el «juego previo»?", "Los besos y caricias antes de la acción"],
+["Calientes", "¿Qué es «hacer cucharita»?", "Dormir abrazados de lado, uno pegadito detrás del otro"],
+["Calientes", "¿Qué es un «rapidito»?", "Un encuentro romántico express"],
+["Calientes", "¿Qué significa en Colombia «hacer el delicioso»?", "Tener relaciones"],
+["Calientes", "¿Qué quiere decir realmente «Netflix and chill»?", "Invitar a ver una serie… y no ver la serie"],
+["Calientes", "¿Qué es el «sexting»?", "Mandarse mensajes o fotos subidas de tono"],
+["Calientes", "¿Qué significa estar «arrecho»?", "En Colombia o Perú, estar con ganas; en Venezuela, estar enojado"],
+["Calientes", "¿De dónde viene la expresión «luna de miel»?", "De la costumbre antigua de tomar hidromiel el primer mes de casados"],
+["Calientes", "¿Es verdad que el tamaño del pie dice el tamaño de «eso»?", "No, es puro mito"],
+["Calientes", "¿Qué fruta afrodisíaca se come bañada en chocolate en las citas románticas?", "La frutilla (fresa)"],
+["Calientes", "¿Qué es la «abstinencia»?", "No tener relaciones por un tiempo… como algunos de esta mesa"],
+["Calientes", "¿Qué es un «amor de verano»?", "Un romance que dura lo que duran las vacaciones"],
+["Calientes", "¿Qué es la «friendzone» al revés, cuando tú no quieres nada pero el otro sí?", "Que tú lo tienes a él o ella en la friendzone"],
+["Verdad o trago", "¿Cuál es el lugar más loco donde lo hiciste?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Cuál es tu posición favorita?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Quién de esta mesa crees que es mejor en la cama?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Con quién de esta mesa tendrías una cita?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Alguna vez te encontraron con las manos en la masa?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Cuál es tu fantasía más loca… que se pueda contar en la tele?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Qué es lo que más te prende de una persona?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "Describe tu última noche romántica en 3 palabras.", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "Susúrrale algo sexy al oído a la persona de tu derecha.", "Si no lo hace, ¡toma!"],
+["Verdad o trago", "¿Cuántos besos diste en tu vida? Aproximado, no seas modest@.", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Alguna vez hiciste «Netflix and chill» y no viste nada de la serie?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "Haz un gemido falso como de película, 3 segundos.", "Si se ríe o no lo hace, ¡toma!"]
 ];
 
 const $ = s => document.querySelector(s);
@@ -636,7 +676,7 @@ function newGame(){
   startRound();
 }
 const active = () => S.players.filter(p=>!p.out);
-const HOT = ['Cuerpo','Picante fuerte','Doble sentido','Verdad o trago','Capitales','Sucias','Tragos','Chistosas'];
+const HOT = ['Calientes','Cuerpo','Picante fuerte','Doble sentido','Verdad o trago','Capitales','Sucias','Tragos','Chistosas'];
 function nextQ(){
   if (S.hot && Math.random() < .8){
     if (!S.poolH.length) S.poolH = shuffle(QUESTIONS.filter(q=>HOT.includes(q[0])));

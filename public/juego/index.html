@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¡Ya fuiste! El quiz picante</title>
-<meta name="claude:search" content="Juego de preguntas por eliminación para jugar en grupo y mostrar en una TV: cada jugador responde por turnos contra el reloj, el presentador marca correcto o incorrecto, la plata sube en cadena, se guarda en el banco o se roba, y al final de cada ronda el grupo elimina a uno. Preguntas de cultura general, cuerpo humano, doble sentido y verdad o trago, con modo de tragos y beat de reguetón. Colores rojo y amarillo, letras grandes estilo programa de concurso.">
+<meta name="claude:search" content="Juego de preguntas por eliminación para jugar en grupo y mostrar en una TV: cada jugador responde por turnos contra el reloj, el presentador marca correcto o incorrecto, la plata sube en cadena, se guarda en el banco o se roba, y al final de cada ronda el grupo elimina a uno. Preguntas subidas de tono, doble sentido y verdad o trago, con modo de tragos y beat de reguetón. Colores rojo y amarillo, letras grandes estilo programa de concurso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -136,7 +136,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
   <div class="hero">
     <div>
       <h1>¡Ya fuiste!</h1>
-      <p class="lead">Cultura general, preguntas calientes y verdad o trago, contra el reloj. Cada respuesta buena sube la plata; guárdala en el banco antes de fallar, o te la roban. Cada ronda, el más flojo se va. El último se lleva todo.</p>
+      <p class="lead">Preguntas subidas de tono, doble sentido y verdad o trago, contra el reloj. Cada respuesta buena sube la plata; guárdala en el banco antes de fallar, o te la roban. Cada ronda, el más flojo se va. El último se lleva todo.</p>
       <button class="go" id="bStart">¡Empezar!</button>
     </div>
     <div class="stage" aria-hidden="true">
@@ -163,15 +163,12 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
       <label class="small" for="iDur">Primera ronda (minutos) y cuánto baja cada ronda (segundos)</label>
       <div class="prow" style="margin-top:6px"><input id="iDur" type="number" min="1" max="10" step="0.5" value="4"><input id="iDec" type="number" min="0" max="120" step="10" value="30"></div>
       <h2 style="margin-top:16px">Preguntas</h2>
-      <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Cultura general, sexo, capitales, cosas sucias, tragos, cuerpo humano, doble sentido, de trampa y verdad o trago.</span></span></label>
+      <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Solo subidas de tono: sexo, cuerpo, doble sentido, sucias, tragos y verdad o trago.</span></span></label>
       <label class="opt"><input type="radio" name="mode" value="own"><span><b>Las hacemos nosotros</b><br><span class="small">La pantalla solo muestra a quién le toca y el marcador.</span></span></label>
       <label class="opt"><input type="checkbox" id="iDrink" checked><span><b>Modo previa: el que responde mal, toma</b><br><span class="small">Cada respuesta incorrecta muestra quién tiene que tomar un trago y lleva la cuenta. Tomen con medida.</span></span></label>
-      <h2 style="margin-top:16px">Nivel</h2>
-      <label class="opt"><input type="radio" name="lvl" value="hot" checked><span><b>Picante fuerte</b><br><span class="small">80% chistosas y calientes: preguntas de sexo, capitales con chiste, sucias, tragos, cuerpo, doble sentido y verdad o trago. El resto, cultura general.</span></span></label>
-      <label class="opt"><input type="radio" name="lvl" value="mix"><span><b>Normal</b><br><span class="small">Todas las preguntas mezcladas.</span></span></label>
       <h2 style="margin-top:16px">Música</h2>
       <p class="small" style="margin:0 0 8px">De fondo suena un beat de reguetón estilo 2000 hecho para el juego. Si quieren sus propias canciones, cárguenlas aquí desde el celular o la compu (MP3) y suenan en lista.</p>
-      <label class="opt" style="padding:0 0 8px"><input type="file" id="iSongs" accept="audio/*" multiple style="width:auto;background:transparent;color:var(--ink)"></label>
+      <input type="file" id="iSongs" accept="audio/*" multiple aria-label="Cargar canciones" style="background:transparent;color:var(--ink);padding:0 0 8px">
       <p class="small" id="ownNow" style="margin:0 0 12px"></p>
       <label class="small" for="iCustom">Preguntas propias (opcional), una por línea: pregunta | respuesta</label>
       <textarea id="iCustom" rows="3" placeholder="¿Quién de la mesa ronca más fuerte? | Dani"></textarea>
@@ -292,103 +289,18 @@ const QUESTIONS = [
 ["Verdad o trago", "Imita a alguien de la mesa hasta que adivinen quién es.", "Si no adivinan en 20 segundos, ¡toma!"],
 ["Verdad o trago", "¿Cuál es tu peor hábito que nadie sabe?", "Si no responde (o miente), ¡toma!"],
 ["Verdad o trago", "Di algo que te guste de cada persona de la mesa, en 15 segundos.", "Si no lo logra, ¡toma!"],
-["Trampa", "¿Cuántos meses tienen 28 días?", "Todos"],
-["Trampa", "Un avión se cae justo en la frontera entre Estados Unidos y Canadá. ¿Dónde entierran a los sobrevivientes?", "En ningún lado: a los sobrevivientes no se los entierra"],
-["Trampa", "¿Qué pesa más: un kilo de fierro o un kilo de plumas?", "Lo mismo, un kilo"],
-["Trampa", "Vas en una carrera y pasas al que va segundo. ¿En qué puesto quedas?", "Segundo"],
-["Trampa", "¿Cuántos animales de cada especie llevó Moisés en el arca?", "Ninguno: fue Noé"],
-["Trampa", "El papá de María tiene cinco hijas: Lala, Lele, Lili y Lolo. ¿Cómo se llama la quinta?", "María"],
-["Trampa", "Un gallo pone un huevo en el techo de una casa. ¿Hacia qué lado cae?", "Hacia ningún lado: los gallos no ponen huevos"],
-["Trampa", "¿Qué se moja mientras seca?", "La toalla"],
-["Trampa", "¿Cuántas veces puedes restarle 10 a 100?", "Una sola: después ya le restas a 90"],
-["Trampa", "¿Qué tiene cuello pero no tiene cabeza?", "La botella (o la camisa)"],
-["Trampa", "Un auto eléctrico va hacia el norte a 100 km/h. ¿Hacia dónde va el humo?", "No tiene humo: es eléctrico"],
-["Trampa", "Rápido: ¿de qué color era el caballo blanco de Napoleón?", "Blanco"],
-["General", "¿Cuál es el planeta más grande del sistema solar?", "Júpiter"],
-["General", "¿Quién pintó la Mona Lisa?", "Leonardo da Vinci"],
-["General", "¿Cuál es el océano más grande?", "El Pacífico"],
-["General", "¿Cuál es el río más caudaloso del mundo?", "El Amazonas"],
-["General", "¿Cuál es el símbolo químico del oro?", "Au"],
-["General", "¿Cuántos huesos tiene un adulto?", "206"],
-["General", "¿En qué año llegó Colón a América?", "1492"],
-["General", "¿Cuántos minutos tiene un día?", "1.440"],
-["General", "¿Quién escribió «Cien años de soledad»?", "Gabriel García Márquez"],
-["General", "¿Cuál es el animal terrestre más rápido?", "El guepardo"],
-["General", "¿Cuál es el país más grande del mundo?", "Rusia"],
-["Ciencia", "¿Cuál es el planeta más cercano al Sol?", "Mercurio"],
-["Ciencia", "¿A qué planeta le dicen «el planeta rojo»?", "Marte"],
-["Ciencia", "¿Cuántos planetas tiene el sistema solar?", "8"],
-["Ciencia", "¿Qué órgano bombea la sangre por todo el cuerpo?", "El corazón"],
-["Ciencia", "¿Cuál es el hueso más largo del cuerpo humano?", "El fémur"],
-["Ciencia", "¿Cuál es la fórmula química del agua?", "H₂O"],
-["Ciencia", "¿A cuántos grados hierve el agua a nivel del mar?", "A 100 °C"],
-["Ciencia", "¿Quién propuso la teoría de la relatividad?", "Albert Einstein"],
-["Ciencia", "Según la historia de la manzana, ¿quién formuló la ley de la gravedad?", "Isaac Newton"],
-["Ciencia", "¿Cuál es el animal más grande del mundo?", "La ballena azul"],
-["Ciencia", "¿Cuántas patas tiene una araña?", "8"],
-["Ciencia", "¿Qué vitamina produce el cuerpo cuando le da el sol?", "La vitamina D"],
-["Ciencia", "¿Qué metal es líquido a temperatura ambiente?", "El mercurio"],
-["Mundo", "¿Cuál es la capital de Argentina?", "Buenos Aires"],
-["Mundo", "¿Cuál es la capital de Brasil?", "Brasilia"],
-["Mundo", "¿Cuál es la capital de Chile?", "Santiago"],
-["Mundo", "¿Cuál es la capital de Canadá?", "Ottawa"],
-["Mundo", "¿Cuál es la capital de Australia?", "Canberra"],
-["Mundo", "¿Cuál es la capital de Japón?", "Tokio"],
-["Mundo", "¿Cuál es la montaña más alta del mundo?", "El Everest"],
-["Mundo", "¿Cuál es el desierto más seco del mundo?", "El desierto de Atacama"],
-["Mundo", "¿Cuál es el país con más habitantes del mundo?", "India"],
-["Mundo", "¿En qué continente está Egipto?", "En África"],
-["Mundo", "¿Cuántos países independientes hay en Sudamérica?", "12"],
-["Mundo", "¿Qué idioma se habla en Brasil?", "Portugués"],
-["Mundo", "¿Cuál es la moneda de Japón?", "El yen"],
-["Mundo", "¿Qué idioma tiene más hablantes nativos en el mundo?", "El chino mandarín"],
-["Historia universal", "¿Qué civilización construyó Machu Picchu?", "Los incas"],
-["Historia universal", "¿En qué año terminó la Segunda Guerra Mundial?", "1945"],
-["Historia universal", "¿En qué año llegó el ser humano a la Luna?", "1969"],
-["Historia universal", "¿Quién fue el primer hombre en pisar la Luna?", "Neil Armstrong"],
-["Historia universal", "¿Qué muro cayó en 1989?", "El Muro de Berlín"],
-["Historia universal", "¿En qué país están las pirámides de Giza?", "Egipto"],
-["Arte", "¿Quién escribió «Don Quijote de la Mancha»?", "Miguel de Cervantes"],
-["Arte", "¿Quién escribió «Romeo y Julieta»?", "William Shakespeare"],
-["Arte", "¿Quién pintó «La noche estrellada»?", "Vincent van Gogh"],
-["Arte", "¿Quién compuso la Novena Sinfonía, la del «Himno a la alegría»?", "Ludwig van Beethoven"],
-["Arte", "¿Cuántas teclas tiene un piano normal?", "88"],
-["Deportes", "¿Qué país ganó el Mundial de Qatar 2022?", "Argentina"],
-["Deportes", "¿Qué país ha ganado más Mundiales de fútbol?", "Brasil (5)"],
-["Deportes", "¿En qué países se juega el Mundial 2026?", "Estados Unidos, México y Canadá"],
-["Deportes", "¿Cuántos anillos tiene la bandera olímpica?", "5"],
-["Deportes", "¿Cada cuántos años se juega el Mundial de fútbol?", "Cada 4 años"],
-["General", "¿Qué empresa fabrica el iPhone?", "Apple"],
-["General", "¿Cuántos colores tiene el arcoíris?", "7"],
-["General", "¿Cuántos días tiene un año bisiesto?", "366"],
 ["Cuerpo", "¿Cuál es el músculo más grande del cuerpo humano?", "El glúteo mayor: la nalga 🍑"],
-["Cuerpo", "¿Cuál es el órgano más grande del cuerpo?", "La piel"],
-["Cuerpo", "¿Qué músculo es el más fuerte en relación a su tamaño?", "El masetero, el de la mandíbula (el de morder)"],
 ["Cuerpo", "Más o menos, ¿cuántas veces al día se tira un pedo una persona?", "Entre 10 y 20 veces"],
 ["Cuerpo", "¿Cómo se llama el miedo a estar desnudo?", "Gimnofobia"],
 ["Cuerpo", "¿Cómo se llama el miedo a besar?", "Filemafobia"],
 ["Cuerpo", "¿Cómo se llama el huesito del final de la columna, arriba de las nalgas?", "El coxis"],
-["Cuerpo", "¿Cómo se llama científicamente el sobaco?", "La axila"],
 ["Cuerpo", "¿Cómo se llama el músculo del «six pack»?", "El recto abdominal"],
-["Cuerpo", "¿Qué es la «nuez de Adán»?", "El cartílago de la garganta que sobresale en el cuello"],
-["Cuerpo", "El «hueso de la risa» del codo, ¿qué es en realidad?", "No es un hueso: es el nervio cubital"],
-["Cuerpo", "¿Cuál es el hueso más pequeño del cuerpo?", "El estribo, dentro del oído"],
-["Cuerpo", "¿Cuántos litros de sangre tiene un adulto?", "Unos 5 litros"],
-["Cuerpo", "¿Cuántos dientes tiene un adulto, con las muelas del juicio?", "32"],
-["Cuerpo", "¿Qué parte del cuerpo no tiene sangre (no tiene vasos sanguíneos)?", "La córnea del ojo"],
-["Cuerpo", "¿Cómo se llama el surquito entre la nariz y el labio de arriba?", "El filtrum"],
-["Cuerpo", "¿Cómo se llama la parte de atrás de la rodilla?", "La corva (fosa poplítea)"],
-["Cuerpo", "¿Cómo se llama tener una sola ceja, la uniceja?", "Sinofridia"],
 ["Cuerpo", "¿Qué es un «chupón» o «chupetón»?", "El moretón que queda en la piel después de un beso que chupa"],
 ["Cuerpo", "En un «beso francés», ¿qué parte del cuerpo trabaja más?", "La lengua 👅"],
 ["Cuerpo", "¿Qué parte del cuerpo se pone roja cuando te da vergüenza o te gusta alguien?", "Las mejillas (te ruborizas)"],
 ["Cuerpo", "¿Qué químico del cerebro te pone feliz y enamorad@, el de la «recompensa»?", "La dopamina"],
 ["Cuerpo", "¿Por qué se pone la «piel de gallina»?", "Porque se contraen los músculos de los vellos, por frío o por emoción… o por un susurro al oído"],
-["Cuerpo", "¿Qué porcentaje del cuerpo es agua, más o menos?", "Alrededor del 60%"],
-["Cuerpo", "¿Cuántos huesos tiene una mano, contando la muñeca?", "27"],
 ["Cuerpo", "¿Cuáles son las partes más sensibles al tacto: los codos, los labios o las rodillas?", "Los labios (y las yemas de los dedos)"],
-["Cuerpo", "¿Cuántos músculos tiene la lengua?", "8"],
-["Cuerpo", "¿Qué crece más rápido: las uñas de las manos o las de los pies?", "Las de las manos"],
 ["Doble sentido", "¿Qué tiene el hombre en medio de las piernas, que también tiene la mujer, y empieza con R?", "La rodilla, mal pensad@"],
 ["Doble sentido", "Lo tienen los hombres en el cuello, es duro, sube y baja y empieza con N. ¿Qué es?", "La nuez"],
 ["Doble sentido", "¿Qué tiene el hombre más largo que la mujer y empieza con B?", "La barba"],
@@ -408,60 +320,13 @@ const QUESTIONS = [
 ["Verdad o trago", "¿Tienes cosquillas? Deja que alguien de la mesa lo compruebe.", "Si no se deja, ¡toma!"],
 ["Verdad o trago", "Haz tu mejor cara sexy durante 5 segundos.", "Si se ríe antes, ¡toma!"],
 ["Verdad o trago", "Baila 10 segundos lo más sensual que puedas.", "Si no baila, ¡toma!"],
-["Mundo", "¿En qué país está la Torre Eiffel?", "Francia"],
-["Mundo", "¿Cuál es el río más largo del mundo?", "El Nilo o el Amazonas (todavía se discute)"],
-["Mundo", "¿En qué ciudad está el Coliseo romano?", "Roma"],
-["Mundo", "¿Cuál es la capital de Italia?", "Roma"],
-["Mundo", "¿Cuál es la capital de España?", "Madrid"],
-["Mundo", "¿Cuál es el país más pequeño del mundo?", "El Vaticano"],
-["Ciencia", "¿Cuál es el planeta con más anillos visibles?", "Saturno"],
-["Ciencia", "¿Cuál es el animal más rápido del mundo, volando?", "El halcón peregrino"],
-["Ciencia", "¿Qué animal tiene tres corazones?", "El pulpo"],
-["Arte", "¿Quién canta «Despacito» con Daddy Yankee?", "Luis Fonsi"],
-["Arte", "¿Qué banda inglesa tenía a John, Paul, George y Ringo?", "Los Beatles"],
-["Historia universal", "¿Quién fue el primer presidente de Estados Unidos?", "George Washington"],
-["Historia universal", "¿Qué barco se hundió en 1912 tras chocar con un iceberg?", "El Titanic"],
-["Capitales", "Tu crush se fue de vacaciones a la capital de Francia sin ti. ¿Dónde está?", "París"],
-["Capitales", "Tu ex se mudó a la capital de Alemania para olvidarte. ¿Dónde está llorando?", "Berlín"],
-["Capitales", "¿Cuál es la capital de Inglaterra, donde toman té con el meñique levantado?", "Londres"],
-["Capitales", "¿Cuál es la capital de Rusia, donde hace tanto frío que hasta los besos se congelan?", "Moscú"],
-["Capitales", "¿Cuál es la capital de China? Y no vale decir «la de los chinos»", "Pekín (Beijing)"],
-["Capitales", "¿Cuál es la capital de Egipto, donde las momias hacen la previa?", "El Cairo"],
-["Capitales", "¿Cuál es la capital de México, donde el picante es de verdad?", "Ciudad de México"],
-["Capitales", "¿Cuál es la capital de Colombia?", "Bogotá"],
-["Capitales", "¿Cuál es la capital de Venezuela?", "Caracas"],
-["Capitales", "¿Cuál es la capital de Ecuador, la de la mitad del mundo?", "Quito"],
-["Capitales", "¿Cuál es la capital de Uruguay?", "Montevideo"],
-["Capitales", "¿Cuál es la capital de Perú, la del ceviche?", "Lima"],
-["Capitales", "¿Cuál es la capital de Paraguay?", "Asunción"],
-["Capitales", "¿Cuál es la capital de Portugal, la tierra de Cristiano?", "Lisboa"],
-["Capitales", "¿Cuál es la capital de Grecia, donde los dioses andaban casi sin ropa?", "Atenas"],
-["Capitales", "¿Cuál es la capital de Turquía? (Ojo: no es Estambul)", "Ankara"],
-["Capitales", "¿Cuál es la capital de Suiza, el país del chocolate? (Ojo: no es Zúrich)", "Berna"],
-["Capitales", "¿Cuál es la capital de los Países Bajos, famosa por su barrio rojo?", "Ámsterdam"],
-["Capitales", "¿Cuál es la capital de Cuba, donde se baila pegadito?", "La Habana"],
-["Capitales", "¿Cuál es la capital de Corea del Sur, la de los doramas?", "Seúl"],
-["Capitales", "¿En qué capital pasa la película «¿Qué pasó ayer? 2», la de la resaca?", "Bangkok (Tailandia)"],
-["Capitales", "¿Cuál es la capital de Estados Unidos? (No, no es Nueva York)", "Washington D. C."],
-["Capitales", "¿Cuál es la capital de Nueva Zelanda? (No es Auckland)", "Wellington"],
-["Capitales", "¿Cuál es la capital de Jamaica, tierra de Bob Marley?", "Kingston"],
-["Capitales", "¿Cuál es la capital de Irlanda, donde la cerveza negra es religión?", "Dublín"],
-["Capitales", "¿Cuál es la capital de Marruecos? (No es Casablanca)", "Rabat"],
-["Capitales", "¿Cuál es la capital de Ucrania?", "Kiev"],
-["Capitales", "¿En qué país está Las Vegas, donde «lo que pasa ahí se queda ahí»?", "Estados Unidos (Nevada)"],
 ["Sucias", "¿Qué animal hace caca en forma de cubitos?", "El wombat"],
 ["Sucias", "¿Qué gas hace que los pedos huelan feo?", "El sulfuro de hidrógeno (huele a huevo podrido)"],
 ["Sucias", "Completa el dicho: «El que lo huele primero…»", "«…debajo lo tiene»"],
-["Sucias", "¿Qué es el cerumen?", "La cera de las orejas"],
 ["Sucias", "¿Qué es la halitosis?", "El mal aliento"],
 ["Sucias", "¿Por qué huele feo el sudor?", "Por las bacterias que se lo comen y lo descomponen"],
 ["Sucias", "¿Qué está más sucio: tu celular o la tapa del inodoro?", "Muchas veces el celular: tiene más bacterias"],
 ["Sucias", "¿Cada cuánto hay que cambiar el cepillo de dientes?", "Cada 3 meses (no cada 3 años, cochin@)"],
-["Sucias", "¿Qué animal se come su propia caca para aprovecharla mejor?", "El conejo"],
-["Sucias", "¿Qué bicho puede vivir varios días sin cabeza?", "La cucaracha"],
-["Sucias", "¿Para qué sirven los mocos?", "Para atrapar polvo y gérmenes antes de que entren"],
-["Sucias", "¿Qué parte del cuerpo tiene más glándulas de sudor?", "Las plantas de los pies"],
-["Sucias", "¿Qué son las lagañas?", "La secreción seca de los ojos que aparece al despertar"],
 ["Sucias", "En un chat atrevido, ¿qué verdura se usa como emoji con doble sentido?", "La berenjena 🍆"],
 ["Sucias", "En un chat atrevido, ¿qué significa el emoji 🍑?", "Las pompis"],
 ["Sucias", "¿Qué día es el Día Internacional del Beso?", "El 13 de abril"],
@@ -469,25 +334,11 @@ const QUESTIONS = [
 ["Sucias", "¿Qué es un «mañanero»?", "Un encuentro romántico apenas te despiertas"],
 ["Sucias", "¿Por qué da tanta sed con la resaca?", "Porque el alcohol deshidrata"],
 ["Tragos", "¿Cuál es la bebida alcohólica más tomada del mundo?", "La cerveza"],
-["Tragos", "¿Qué país toma más cerveza por persona?", "República Checa"],
-["Tragos", "¿De qué se hace el vodka, tradicionalmente?", "De papa o de cereales"],
 ["Tragos", "¿Qué llevan los tragos «Sex on the beach»?", "Vodka y licor de durazno, con jugos de naranja y arándano"],
 ["Tragos", "¿Cómo se llama el trago de tequila con jugo de naranja y granadina?", "Tequila Sunrise"],
 ["Tragos", "¿Qué trago cubano lleva ron, menta, limón, azúcar y soda?", "El mojito"],
 ["Tragos", "¿Qué es un «Cuba libre»?", "Ron con cola y limón"],
 ["Tragos", "¿Qué trago lleva tequila, licor de naranja y limón, con sal en el borde?", "La margarita"],
-["Tragos", "¿De qué país es el whisky escocés? Fácil, pero ya estás mareado", "De Escocia"],
-["Tragos", "¿De qué se hace el champán?", "De uva (vino espumoso de la región de Champaña, Francia)"],
-["Chistosas", "¿Qué animal duerme hasta 20 horas al día, como tú después de una farra?", "El koala"],
-["Chistosas", "¿Qué animal grande no puede saltar?", "El elefante"],
-["Chistosas", "¿Cuál es el único mamífero que vuela?", "El murciélago"],
-["Chistosas", "¿De qué color es la sangre del pulpo?", "Azul"],
-["Chistosas", "¿Qué pez tiene fama de tener memoria de 3 segundos (aunque es mentira)?", "El pez dorado"],
-["Chistosas", "¿El tomate es fruta o verdura?", "Fruta (para los botánicos)"],
-["Chistosas", "¿Cuál de estas es una baya: la frutilla o el plátano?", "El plátano"],
-["Chistosas", "¿Los pingüinos pueden volar?", "No: nadan"],
-["Chistosas", "¿Qué animal tiene las huellas digitales casi iguales a las humanas?", "El koala"],
-["Chistosas", "¿Cuántas patas tiene un ciempiés?", "Casi nunca 100: depende de la especie"],
 ["Calientes", "Según un estudio, ¿cuántas calorías se queman más o menos en una relación sexual?", "Unas 100 calorías (como 3,6 por minuto). Menos que correr, pero más divertido"],
 ["Calientes", "Según un estudio famoso, ¿cuánto dura en promedio el coito?", "Unos 5 minutos y medio. Sí, nomás eso"],
 ["Calientes", "Según una encuesta mundial, ¿en qué país dicen tener relaciones más seguido?", "Grecia"],
@@ -527,7 +378,60 @@ const QUESTIONS = [
 ["Verdad o trago", "Susúrrale algo sexy al oído a la persona de tu derecha.", "Si no lo hace, ¡toma!"],
 ["Verdad o trago", "¿Cuántos besos diste en tu vida? Aproximado, no seas modest@.", "Si no responde (o miente), ¡toma!"],
 ["Verdad o trago", "¿Alguna vez hiciste «Netflix and chill» y no viste nada de la serie?", "Si no responde (o miente), ¡toma!"],
-["Verdad o trago", "Haz un gemido falso como de película, 3 segundos.", "Si se ríe o no lo hace, ¡toma!"]
+["Verdad o trago", "Haz un gemido falso como de película, 3 segundos.", "Si se ríe o no lo hace, ¡toma!"],
+["Calientes", "¿Qué es un «beso de tornillo»?", "Un beso con lengua, bien enroscado"],
+["Calientes", "¿Qué es «orbitar» a alguien?", "No le hablas, pero ves todas sus historias"],
+["Calientes", "¿Qué es un «situationship»?", "Una relación sin nombre: no son nada, pero son algo"],
+["Calientes", "¿Qué es una «red flag» en alguien que te gusta?", "Una señal de alerta de que mejor corras"],
+["Calientes", "¿Qué es el «breadcrumbing»?", "Darle a alguien migajas de atención para tenerlo enganchado"],
+["Calientes", "Si alguien le da like a una foto tuya de hace 3 años, ¿qué significa?", "Que te estaba stalkeando… y se le fue el dedo"],
+["Calientes", "¿Qué es «el de las 3 de la mañana»?", "El mensaje de «¿estás despiert@?» que nunca es para conversar"],
+["Calientes", "¿Qué es un «chongo» o «chonga»?", "En algunos países, la persona con la que solo hay pasión, sin compromiso"],
+["Calientes", "¿Qué es el «después» en una cita?", "Lo que pasa cuando la cita salió demasiado bien"],
+["Calientes", "¿Qué es un «beso robado»?", "Un beso por sorpresa, sin avisar"],
+["Calientes", "¿Qué es el «coqueteo»?", "Tirar indirectas, miradas y sonrisitas para conquistar"],
+["Calientes", "¿Qué es una «noche de copas» que termina en «error»?", "Cuando el trago te hace escribirle a tu ex"],
+["Calientes", "¿Qué es «tener química» con alguien?", "Que hay atracción y chispa desde el primer momento"],
+["Calientes", "¿Qué día se celebra San Valentín?", "El 14 de febrero"],
+["Calientes", "¿Qué es un «trío»?", "Cuando a la cita llegan tres… y nadie sobra"],
+["Calientes", "¿Qué es una «despedida de soltero/a»?", "La última farra antes de casarse, la que nadie cuenta"],
+["Calientes", "¿Qué es la «lencería»?", "La ropa interior bonita y atrevida"],
+["Calientes", "¿Qué es un «striptease»?", "Un baile en el que te vas quitando la ropa poco a poco"],
+["Calientes", "¿Qué es la «tensión sexual»?", "Cuando dos se mueren de ganas y ninguno se anima"],
+["Calientes", "¿Qué es «hacer las paces» en una pareja, según la tradición?", "La reconciliación… que muchas veces termina en la cama"],
+["Doble sentido", "Adivinanza: es largo, es duro, tiene cabeza y lo prendes para alumbrar. ¿Qué es?", "El fósforo"],
+["Doble sentido", "Adivinanza: se mete en el agujero, gira, gira y la puerta se abre. ¿Qué es?", "La llave"],
+["Doble sentido", "Adivinanza: lo pelas, lo chupas y lo botas. ¿Qué es?", "El mango"],
+["Doble sentido", "Adivinanza: tiene pelo, tiene dientes y se mete entre tus pelos todos los días. ¿Qué es?", "La peineta (el peine)"],
+["Doble sentido", "Adivinanza: sale de noche, se pone dura, se moja y en la mañana está tiesa. ¿Qué es?", "La ropa colgada"],
+["Doble sentido", "Adivinanza: es blanquito, se mete en la boca y si lo muerdes se derrite. ¿Qué es?", "El malvavisco"],
+["Doble sentido", "Adivinanza: tú lo abres, él se moja, y cuando lo sacas sale goteando. ¿Qué es?", "El paraguas"],
+["Sucias", "¿Por qué la caca es café?", "Por los restos de la bilis (bilirrubina)"],
+["Sucias", "¿De qué está hecha la pelusa del ombligo?", "Fibras de la ropa, pelitos y piel muerta"],
+["Sucias", "¿Los peces se tiran pedos?", "Algunos sí: los arenques se comunican con burbujas por atrás"],
+["Sucias", "¿En qué país se usó primero el papel higiénico?", "En China"],
+["Sucias", "¿Cuánto tarda la comida en recorrer todo el cuerpo hasta salir?", "Entre 1 y 3 días"],
+["Sucias", "¿Cuánta saliva produce una persona al día?", "Entre medio y un litro y medio"],
+["Verdad o trago", "Muestra la última foto de tu galería.", "Si no la muestra, ¡toma!"],
+["Verdad o trago", "¿Cuál es el mensaje más vergonzoso que mandaste a la persona equivocada?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Quién de esta mesa tiene más red flags?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Tienes un situationship ahora mismo?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿A quién stalkeaste hoy?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Cuál es tu mayor red flag?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Usaste alguna vez una app de citas? ¿Cuál?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Le escribiste a tu ex estando borrach@?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "Si tuvieras que besar a alguien de esta mesa, ¿a quién?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Qué es lo más atrevido que hiciste en una fiesta?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Cuál es tu tipo ideal, en 3 palabras?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "Haz tu mejor mirada seductora a la persona de enfrente por 5 segundos.", "Si se ríe antes, ¡toma!"],
+["Verdad o trago", "Baila «perreo» 10 segundos.", "Si no lo hace, ¡toma!"],
+["Verdad o trago", "Dile un piropo a cada persona de la mesa.", "Si se traba, ¡toma!"],
+["Verdad o trago", "¿Qué prenda de ropa te hace sentir más sexy?", "Si no responde (o miente), ¡toma!"],
+["Verdad o trago", "¿Alguna vez te dejaron en visto después de mandar algo atrevido?", "Si no responde (o miente), ¡toma!"],
+["Tragos", "¿Qué trago lleva vodka, jugo de arándano y licor de naranja, el de «Sex and the City»?", "El Cosmopolitan"],
+["Tragos", "¿Qué es un «shot» o «caballito»?", "Un vasito chiquito para tomar de un solo trago"],
+["Tragos", "¿Con qué se acompaña el shot de tequila?", "Con sal y limón"],
+["Tragos", "¿Qué trago lleva ron, piña y crema de coco?", "La piña colada"]
 ];
 
 const $ = s => document.querySelector(s);
@@ -670,21 +574,15 @@ function newGame(){
     mode: document.querySelector('input[name=mode]:checked').value, drink: $('#iDrink').checked,
     players: ps.map(n=>({name:n,total:0,ok:0,no:0,tr:0,cash:0,out:false,d:[]})), bank:0, chain:0, steal:null, pick:null,
     durs: durations(ps.length), round: 0, turn: 0,
-    hot: document.querySelector('input[name=lvl]:checked').value==='hot', pool: [], poolH: [], custom, q: null, revealed:false,
+    pool: [], custom, q: null, revealed:false,
     left: 0, endAt: 0, running:false, paused:false, lastTick: null
   };
   startRound();
 }
 const active = () => S.players.filter(p=>!p.out);
-const HOT = ['Calientes','Cuerpo','Picante fuerte','Doble sentido','Verdad o trago','Capitales','Sucias','Tragos','Chistosas'];
 function nextQ(){
-  if (S.hot && Math.random() < .8){
-    if (!S.poolH.length) S.poolH = shuffle(QUESTIONS.filter(q=>HOT.includes(q[0])));
-    S.q = S.poolH.pop();
-  } else {
-    if (!S.pool.length) S.pool = shuffle([...S.custom, ...QUESTIONS.filter(q=>!S.hot || !HOT.includes(q[0]))]);
-    S.q = S.pool.pop();
-  }
+  if (!S.pool.length) S.pool = shuffle([...S.custom, ...QUESTIONS]);
+  S.q = S.pool.pop();
   S.revealed = false;
 }
 function startRound(){

@@ -103,6 +103,7 @@ label.opt input{width:22px;height:22px;margin-top:3px;flex:none}
 .ov p{font-size:clamp(20px,2.4vw,30px);font-weight:800;margin:10px 0 24px}
 @keyframes drop{from{transform:translateY(-60px) scale(.5);opacity:0}}
 .toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:25;font-family:"Lilita One";font-size:clamp(34px,5vw,72px);padding:12px 34px;border-radius:22px;pointer-events:none;text-align:center;max-width:92vw;animation:drop .4s cubic-bezier(.3,1.6,.5,1);box-shadow:0 8px 0 #3d0508}
+.toast small{display:block;font-size:.5em;margin-top:6px;color:var(--yel)}
 .toast.g{background:var(--grn);color:#fff}.toast.r{background:var(--red);color:#fff}
 canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
 @media (max-width:860px){.hero,.game{grid-template-columns:minmax(0,1fr)}.duel{grid-template-columns:minmax(0,1fr)}}
@@ -154,6 +155,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
       <h2 style="margin-top:16px">Preguntas</h2>
       <label class="opt"><input type="radio" name="mode" value="bank" checked><span><b>Las pone el juego</b><br><span class="small">Bolivia (historia, jerga, comida, fiestas, fútbol), picantes, de trampa y cultura general.</span></span></label>
       <label class="opt"><input type="radio" name="mode" value="own"><span><b>Las hacemos nosotros</b><br><span class="small">La pantalla solo muestra a quién le toca y el marcador.</span></span></label>
+      <label class="opt"><input type="checkbox" id="iDrink" checked><span><b>Modo previa: el que responde mal, toma</b><br><span class="small">Cada respuesta incorrecta muestra quién tiene que tomar un trago y lleva la cuenta. Tomen con medida.</span></span></label>
       <label class="small" for="iCustom">Preguntas propias (opcional), una por línea: pregunta | respuesta</label>
       <textarea id="iCustom" rows="3" placeholder="¿Quién se comió la última salteña? | Dani"></textarea>
     </div>
@@ -538,8 +540,8 @@ function newGame(){
   const ps = names.map(n=>n.trim()).filter(Boolean);
   const custom = $('#iCustom').value.split('\n').map(l=>l.split('|')).filter(p=>p[0].trim()).map(p=>['De la casa',p[0].trim(),(p[1]||'—').trim()]);
   S = {
-    mode: document.querySelector('input[name=mode]:checked').value,
-    players: ps.map(n=>({name:n,total:0,ok:0,no:0,out:false,d:[]})),
+    mode: document.querySelector('input[name=mode]:checked').value, drink: $('#iDrink').checked,
+    players: ps.map(n=>({name:n,total:0,ok:0,no:0,tr:0,out:false,d:[]})),
     durs: durations(ps.length), round: 0, turn: 0,
     pool: shuffle([...custom, ...QUESTIONS]), custom, q: null, revealed:false,
     left: 0, endAt: 0, running:false, paused:false, lastTick: null
@@ -600,22 +602,24 @@ function renderGame(){
   }
   $('#bShow').classList.toggle('hidden', own); $('#bSkip').classList.toggle('hidden', own);
   $('#gPlayers').innerHTML = S.players.map(p=>`<div class="pl ${p.out?'out':''} ${S.running&&p===cur?'now':''}">
-    <div class="n"><h3>${esc(p.name)}</h3><span>${p.out?'Eliminado':'Total '+p.total}</span></div>
+    <div class="n"><h3>${esc(p.name)}</h3><span>${p.out?'Eliminado':'Total '+p.total}${S.drink?' · Tragos '+p.tr:''}</span></div>
     <div class="ticks">${'<i class="y">✓</i>'.repeat(p.ok)}${'<i class="x">✗</i>'.repeat(p.no)}</div></div>`).join('');
 }
 const YES = ['¡Jallalla!','¡Eso, caserit@!','¡Más rápido que el trufi!','¡Cerebrito!','¡Que te challen!','¡Te pasaste de vivo!','¡Así se responde!','¡Wawa genio!'];
 const NOPE = ['¡Ni el Ekeko te salva!','Eso dolió más que un chaki de lunes','¿Tu bachillerato lo compraste en Alasitas?','¡Qué k’encha!','Andá estudiá, pues','Pucha… ni cerca','¡Más perdid@ que trufi sin ruta!','¿Y la yapa de neuronas?','Hasta la wawa sabía'];
 let toastT = null;
-function toast(ok){
+const SIP = ['¡tomate un trago!','¡salud, por bruto!','¡a tomar!','¡un traguito pa’ la memoria!','¡ch’alla esa respuesta!'];
+function toast(ok, p){
   const t = $('#toast'), L = ok ? YES : NOPE;
   t.textContent = L[Math.random()*L.length|0]; t.className = 'toast ' + (ok?'g':'r');
-  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.add('hidden'), 1300);
+  if (!ok && p && S.drink){ p.tr++; const sm = document.createElement('small'); sm.textContent = p.name + ', ' + SIP[Math.random()*SIP.length|0]; t.appendChild(sm); }
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.add('hidden'), !ok && S.drink ? 2200 : 1300);
 }
 function answer(ok){
   if (!S || !S.running || S.paused || S.lock) return;
   const act = active(), cur = act[S.turn % act.length];
   if (ok){ cur.ok++; cur.total++; sfx.ok(); } else { cur.no++; sfx.no(); }
-  toast(ok);
+  toast(ok, cur);
   if (!ok && S.mode==='bank' && !S.revealed){ S.revealed = true; S.lock = true; renderGame(); setTimeout(()=>{ S.lock = false; if(S.running){ S.turn++; nextQ(); renderGame(); }}, 1600); return; }
   S.turn++; nextQ(); renderGame();
 }
@@ -675,7 +679,7 @@ function renderDuel(){
 }
 function duelAnswer(ok){
   const D = S.duel; if (!D || D.over || S.lock) return;
-  const cur = D.p[D.turn%2]; cur.d.push(ok); if (ok){cur.total++; sfx.ok();} else sfx.no(); toast(ok);
+  const cur = D.p[D.turn%2]; cur.d.push(ok); if (ok){cur.total++; sfx.ok();} else sfx.no(); toast(ok, cur);
   D.turn++;
   const [a,b] = D.p, sa = a.d.filter(Boolean).length, sb = b.d.filter(Boolean).length;
   let w = null;
@@ -689,7 +693,8 @@ function duelAnswer(ok){
 }
 function winner(p){
   stopSong(); sfx.win(); confetti();
-  overlay('¡Ganó!', p.name, 'La persona más fuerte de la noche. Que invite las salteñas.', 'Jugar otra vez', ()=>{ S=null; show('#sSetup'); playSong('lobby'); renderSetup(); });
+  const bor = S.drink ? [...S.players].sort((a,b)=>b.tr-a.tr)[0] : null;
+  overlay('¡Ganó!', p.name, 'La persona más fuerte de la noche. Que invite las salteñas.' + (bor && bor.tr ? ` El que más tomó: ${bor.name}, con ${bor.tr} tragos.` : ''), 'Jugar otra vez', ()=>{ S=null; show('#sSetup'); playSong('lobby'); renderSetup(); });
 }
 
 /* ---------------- CONTROLES ---------------- */
